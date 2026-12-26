@@ -1,0 +1,11 @@
+<!doctype html><style>body{margin:0;background:var(--b)}canvas{display:block;width:100vw;height:100vh}</style><canvas></canvas><script type="module">
+import * as THREE from 'three';
+import {stageLight} from '/three/materials.ts';import {createPlate} from '/three/plate.ts';import {createBells} from '/three/bells.ts';import {createHem} from '/three/silk.ts';import {createStage} from '/three/stage.ts';
+const q=new URLSearchParams(location.search);document.body.style.setProperty('--b',q.get('b')??'transparent');const c=document.querySelector('canvas'),k=q.get('o');
+if(k=='silk'||k=='brass')createStage(c,{kind:k,still:true,onReady:()=>document.title='ok',onLost(){}});
+else{const w=innerWidth,h=innerHeight,r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(devicePixelRatio);r.setSize(w,h,false);r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.15;
+const s=new THREE.Scene();s.environment=stageLight(r).texture;const L=new THREE.DirectionalLight(0xfff0d8,1.8);L.position.set(-2,4,3);s.add(L);let cam;
+if(k=='hem'){const m=createHem();s.add(m);cam=new THREE.OrthographicCamera(0,40/23,0,-.24,-2,2);cam.position.z=1;m.position.y=0;m.scale.y=1;m.traverse(o=>{if(o.isMesh)o.rotation.x=0});L.position.set(-3,1,2)}
+else{const o=k=='plate'?createPlate():createBells().group;if(k!='plate')o.position.y=-.5;const g=new THREE.Group();g.add(o);g.rotation.y=(+q.get('az')||0)*Math.PI/180;s.add(g);const el=(+(q.get('el')??16))*Math.PI/180,d=+(q.get('d')??3.4);cam=new THREE.PerspectiveCamera(32,w/h,.1,50);cam.position.set(0,Math.sin(el)*d,Math.cos(el)*d);cam.lookAt(0,0,0)}
+r.render(s,cam);document.title='ok'}
+</script>

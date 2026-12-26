@@ -1,17 +1,14 @@
 import React from 'react';
 import { Link } from '../lib/router';
 import Video from '../components/Video';
-import Muggu, { diamond, ring } from '../components/Muggu';
+import Scene from '../components/Scene';
+import PlateScene from '../components/PlateScene';
 import { useNow } from '../components/ShowList';
 import { PERFORMANCES } from '../data/performances';
 import { REVIEWS } from '../data/press';
 import { VIDEOS } from '../data/videos';
 import { SHOWS, TOUR, isOn, isOver, nextShow, showDay, showTime } from '../data/tour';
 import { mediumSrc } from '../data/gallery';
-
-const HERO_SHAPE = diamond(11);
-const PLATE_SHAPE = ring(13, 4.3);
-const BOOK_SHAPE = diamond(9);
 
 const SNAPS = [
   ['medha-yamini-dalal-photography-50.jpg', 'Medha balanced on one leg against a gray stone wall'],
@@ -25,14 +22,18 @@ const Home: React.FC = () => {
   return (
     <>
       <section className="hero">
-        <Muggu size={11} shape={HERO_SHAPE} className="hero-muggu" />
-        <img className="hero-photo" src="/images/medha-cutout.webp" width={1200} height={1530} fetchPriority="high" alt="Black and white portrait of Medha looking up, both arms raised, hands in mudras" />
-        <div className="hero-words">
-          <h1>Medha <br />Srigiri</h1>
-          <p>Kuchipudi dancer, performing in the U.S. and India.</p>
-          <div className="btns">
-            <Link className="btn btn-red" href="/contact">Book Medha</Link>
-            <a className="btn btn-line" href="#watch">Watch her dance</a>
+        <div className="hero-art">
+          <Scene kind="silk"><img src="/images/3d/silk.webp" width={1680} height={1030} fetchPriority="high" alt="" /></Scene>
+          <img className="hero-photo" src="/images/medha-mono.webp" width={1200} height={1530} fetchPriority="high" alt="Black and white portrait of Medha looking up, both arms raised, hands in mudras" />
+        </div>
+        <div className="hero-band">
+          <h1>Medha Srigiri</h1>
+          <div className="hero-words">
+            <p>Kuchipudi dancer, performing in the U.S. and India.</p>
+            <div className="btns">
+              <Link className="btn btn-sea" href="/contact">Book Medha</Link>
+              <a className="btn btn-line" href="#watch">Watch her dance</a>
+            </div>
           </div>
         </div>
       </section>
@@ -66,15 +67,13 @@ const Home: React.FC = () => {
         </section>
       )}
 
-      <section className="plate" aria-labelledby="form-h">
-        <div className="plate-art">
-          <Muggu size={13} shape={PLATE_SHAPE} />
-          <img src="/images/gallery/_GMD5036.jpg" width={2400} height={1600} loading="lazy" alt="Medha’s feet on the rim of a brass plate, ankle bells tied" />
-        </div>
-        <div className="plate-words">
-          <h2 id="form-h">Kuchipudi is theatre you can hear</h2>
+      <section className="brass" aria-labelledby="form-h">
+        <h2 id="form-h">Kuchipudi is theatre you can hear</h2>
+        <PlateScene />
+        <div className="brass-words">
           <p>It is a classical dance-drama from Andhra Pradesh, named after the village where it began. Expect quick, buoyant footwork and stories told with the whole face.</p>
           <p>In the Tarangam, the dancer performs on the rim of a brass plate.</p>
+          <img src={mediumSrc('/images/gallery/_GMD5036.jpg')} width={960} height={640} loading="lazy" alt="Medha’s feet on the rim of a brass plate, ankle bells tied" />
         </div>
       </section>
 
@@ -116,7 +115,7 @@ const Home: React.FC = () => {
       </section>
 
       <section className="book" aria-labelledby="book-h">
-        <Muggu size={9} shape={BOOK_SHAPE} />
+        <img className="book-fan" src="/images/3d/silk.webp" width={1680} height={1030} loading="lazy" alt="" />
         <h2 id="book-h">Bring Medha to your stage</h2>
         <p className="lede">Solo performances, lecture demonstrations, workshops, choreography and collaborations.</p>
         <Link className="btn btn-red" href="/contact">Send a booking request</Link>
