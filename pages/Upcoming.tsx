@@ -3,10 +3,25 @@ import React from 'react';
 import type { UpcomingShow } from '../types';
 import { subscribe } from '../lib/subscribe';
 
-const UPCOMING: UpcomingShow[] = [];
+// Source: https://her-stories-tour.pages.dev/
+const UPCOMING: UpcomingShow[] = [
+  { dateLabel: 'Sat, Dec 26, 2026 · 6:00 PM IST', title: 'Her Stories', venue: 'Madhura Kala Niketan', location: 'Kodambakkam, Chennai', description: 'A one-hour Kuchipudi–Bharatanatyam duet with Swathi Krishnakumar. Free entry.' },
+  { dateLabel: 'Mon, Dec 28, 2026 · 6:00 PM IST', title: 'Her Stories', venue: 'Medai', location: 'Alwarpet, Chennai', description: 'A one-hour Kuchipudi–Bharatanatyam duet with Swathi Krishnakumar. Free entry.' },
+  { dateLabel: 'Wed, Dec 30, 2026 · 6:00 PM IST', title: 'Her Stories', venue: 'Ananya Saketam', location: 'Kottivakkam, Chennai', description: 'A one-hour Kuchipudi–Bharatanatyam duet with Swathi Krishnakumar. Nritya Saketam festival. Free entry.' },
+  { dateLabel: 'Mon, Jan 4, 2027 · 8:00 PM IST', title: 'Her Stories', venue: 'Great KV Kathakali Centre', location: 'Fort Kochi, Kochi', description: 'A one-hour Kuchipudi–Bharatanatyam duet with Swathi Krishnakumar. Free entry.' },
+  { dateLabel: 'Wed, Jan 6, 2027 · 6:30 PM IST', title: 'Her Stories', venue: 'Isha Utsavam', location: 'Coimbatore', description: 'A one-hour Kuchipudi–Bharatanatyam duet with Swathi Krishnakumar. Free entry.' },
+  { dateLabel: 'Thu, Jan 7, 2027 · 7:00 PM IST', title: 'Her Stories', venue: 'Natyachakra', location: 'Pondicherry', description: 'A one-hour Kuchipudi–Bharatanatyam duet with Swathi Krishnakumar. Free entry.' },
+  { dateLabel: 'Fri, Jan 8, 2027 · 6:30 PM IST', title: 'Her Stories', venue: 'Kalasindhu', location: 'Banashankari, Bangalore', description: 'A one-hour Kuchipudi–Bharatanatyam duet with Swathi Krishnakumar. Tickets ₹350.', ticketLink: 'https://allevents.in/bangalore/her-stories-by-medha-srigiri-and-swathi-krishnakumar-tickets/80003181958126' },
+  { dateLabel: 'Sat, Jan 9, 2027 · 7:30 PM IST', title: 'Her Stories', venue: 'Shoonya', location: 'Lalbagh Road, Bangalore', description: 'A one-hour Kuchipudi–Bharatanatyam duet with Swathi Krishnakumar. Early Bird ₹375, Regular ₹500, Student ₹300.', ticketLink: 'https://urbanaut.app/booking/her-stories-margazhi-india-tour' },
+];
+
+// A show stays listed until the end of its day in India.
+const isStillOn = (show: UpcomingShow) =>
+  Date.now() < Date.parse(`${show.dateLabel.split(' · ')[0].replace(/^\w+, /, '')} 23:59:59 GMT+0530`);
 
 const UpcomingPage: React.FC = () => {
-  const hasShows = UPCOMING.length > 0;
+  const shows = UPCOMING.filter(isStillOn);
+  const hasShows = shows.length > 0;
 
   return (
     <div className="pt-24 md:pt-28 pb-20 min-h-screen">
@@ -25,7 +40,7 @@ const UpcomingPage: React.FC = () => {
 
         {hasShows ? (
           <div className="max-w-3xl mx-auto space-y-6">
-            {UPCOMING.map((show, i) => (
+            {shows.map((show, i) => (
               <div
                 key={i}
                 className="group flex gap-6 bg-white dark:bg-gray-900 rounded-xl p-6 md:p-8 shadow-sm border border-gray-100 dark:border-gray-800 hover:border-gold-400 dark:hover:border-gold-600 transition-all duration-300 animate-slide-in-up"
