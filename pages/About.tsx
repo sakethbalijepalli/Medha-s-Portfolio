@@ -14,7 +14,7 @@ const About: React.FC = () => (
   <div className="about-page">
     <section className="about-open">
       <div className="about-words">
-        <h1>Medha has danced the Vempati style for over 17 years</h1>
+        <h1>Medha has danced the Vempati style for 20 years</h1>
         <p>Her foundation was built in the United States with <strong>Sujatha Vinjamuri</strong> and her aunt, <strong>Shailaja Akula</strong>. They shaped her technique and her understanding of what the art form is for.</p>
       </div>
       <img src="/images/gallery/medha-yamini-dalal-photography-50.jpg" width={1600} height={2400} alt="Medha balanced on one leg against a gray stone wall" />

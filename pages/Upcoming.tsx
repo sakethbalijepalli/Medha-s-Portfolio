@@ -32,7 +32,7 @@ const Upcoming: React.FC = () => {
         <article>
           <img src="/images/tour/medha-hero.jpg" width={750} height={914} loading="lazy" alt="Medha Srigiri on stage in a maroon and gold sari, eyes wide" />
           <h3>Medha Srigiri</h3>
-          <p>Medha dances Kuchipudi in the Vempati style and has trained for over 17 years. She gave her solo debut in 2017 and is mentored by Katyayani Kanak.</p>
+          <p>Medha dances Kuchipudi in the Vempati style and has trained for 20 years. She gave her solo debut in 2017 and is mentored by Katyayani Kanak.</p>
           <Link className="more" href="/about">Read Medha’s story</Link>
         </article>
         <article>

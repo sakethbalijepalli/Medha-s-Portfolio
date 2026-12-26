@@ -104,7 +104,7 @@ const Home: React.FC = () => {
       <section className="her" aria-labelledby="her-h">
         <div>
           <h2 id="her-h">Two careers, one discipline</h2>
-          <p>Medha has trained in the Vempati style for over 17 years. She works full-time in healthcare strategy and holds a Master’s in Kuchipudi from Aria University.</p>
+          <p>Medha has trained in the Vempati style for 20 years. She works full-time in healthcare strategy and holds a Master’s in Kuchipudi from Aria University.</p>
           <Link className="btn btn-line" href="/about">Read her story</Link>
         </div>
         <img src={mediumSrc('/images/gallery/medha-yamini-dalal-photography-24.jpg')} width={960} height={1443} loading="lazy" alt="Medha beside a carved stone wall, one hand in a mudra" />
