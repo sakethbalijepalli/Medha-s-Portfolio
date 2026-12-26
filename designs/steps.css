@@ -1,0 +1,59 @@
+.eight { padding-top: 4.75rem; display: flex; flex-direction: column; height: calc(100vh - 2.75rem); height: calc(100svh - 2.75rem); min-height: 38rem; max-height: 72rem; }
+.eight ul { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.eight li { position: relative; min-width: 0; background: var(--c); transition: background-color .2s; container-type: size; }
+.eight li:nth-child(8n+1) { --c: #0f5f6b; }
+.eight li:nth-child(8n+2) { --c: #d81e5f; }
+.eight li:nth-child(8n+3) { --c: #ffb52e; }
+.eight li:nth-child(8n+4) { --c: #1f3a93; }
+.eight li:nth-child(8n+5) { --c: #ff8a5c; }
+.eight li:nth-child(8n+6) { --c: #0c7f6a; }
+.eight li:nth-child(8n+7) { --c: #3a1a6e; }
+.eight li:nth-child(8n+8) { --c: #f4a3c0; }
+.eight li button { position: absolute; inset: 0; width: 100%; overflow: hidden; cursor: pointer; }
+.eight li button:focus-visible { outline: 4px solid #fff; outline-offset: -8px; }
+/* Everyone stands on one floor. Wide poses give way to the width of their panel. */
+.site .eight li img { position: absolute; left: 50%; bottom: 4%; height: auto; width: min(calc(66cqh * var(--tall) * var(--r)), 90cqw); max-width: none; transform: translateX(-50%); transform-origin: 50% 100%; transition: transform .38s var(--ease); }
+.eight li:hover img { transform: translateX(-50%) scale(1.03); }
+.eight li.is-on img { transform: translateX(-50%) translateY(-5%) scale(1.07); transition-duration: .12s; }
+/* Only the color behind her dims. Her own tones never change. */
+.eight.is-playing li:not(.is-on) { background: color-mix(in srgb, var(--c) 45%, #1c1233); }
+.eight-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem clamp(1.5rem, 4vw, 4rem); padding: 1.35rem var(--gut); background: #fff; }
+.eight-bar h1 { font-size: clamp(2.6rem, 4.6vw, 4.4rem); color: var(--main); white-space: nowrap; }
+.eight-bar p { font-size: 1.125rem; line-height: 1.35; max-width: 24ch; }
+.eight-play { background: var(--ink); color: #fff; min-width: 14.5rem; }
+.eight-play:hover { background: var(--main); }
+
+.steps-home .form { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); background: #ffb52e; color: var(--ink); }
+.steps-home .form img { width: 100%; height: 100%; object-fit: cover; }
+.steps-home .form > div { align-self: center; padding: var(--gap) var(--gut); }
+.steps-home .form p { margin-top: 1.25rem; font-size: 1.2rem; }
+.steps-home .form h2 { font-size: clamp(2.4rem, 4.2vw, 3.8rem); }
+
+/* One color for each date, like the panels above */
+.steps-home .tour-dates li { grid-template-columns: 9rem minmax(0, 1fr); margin: 0; padding: .95rem 1.25rem; border: 0; color: #fff; }
+.steps-home .tour-dates li span { color: inherit; }
+.steps-home .tour-dates li:nth-child(5n+1) { background: #c2185b; }
+.steps-home .tour-dates li:nth-child(5n+2) { background: #1f3a93; }
+.steps-home .tour-dates li:nth-child(5n+3) { background: #0f5f6b; }
+.steps-home .tour-dates li:nth-child(5n+4) { background: #3a1a6e; }
+.steps-home .tour-dates li:nth-child(5n+5) { background: #a5341a; }
+.steps-home .watch { background: #3a1a6e; }
+.steps-home .book { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 2rem; padding-bottom: 0; background: #ff8a5c; color: var(--ink); align-items: end; }
+.steps-home .book > div:first-child { padding-bottom: var(--gap); }
+.book-line { display: flex; align-items: flex-end; justify-content: flex-end; gap: 1rem; }
+.book-line img { width: 31%; height: auto; }
+
+@media (max-width: 1100px) { .eight-bar { grid-template-columns: 1fr auto; } .eight-bar h1 { grid-column: 1 / -1; } }
+@media (max-width: 860px) {
+  .eight { max-height: none; min-height: 40rem; }
+  .eight ul { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); padding-top: 0; }
+  .site .eight li img { width: min(calc(74cqh * var(--tall) * var(--r)), 90cqw); }
+  .eight-bar { grid-template-columns: minmax(0, 1fr); gap: .6rem; padding-block: 1rem 1.25rem; }
+  .eight-bar h1 { font-size: 11.6vw; }
+  .eight-bar p { max-width: none; font-size: 1.0625rem; }
+  .eight-bar .btns { margin-top: .4rem; }
+  .eight-bar .btn { flex: 1 1 auto; min-width: 0; padding-inline: 1rem; }
+  .steps-home .form, .steps-home .book { grid-template-columns: minmax(0, 1fr); }
+  .steps-home .form > div { padding: 2.5rem var(--gut) 3.5rem; }
+  .steps-home .book > div:first-child { padding-bottom: 1rem; }
+}

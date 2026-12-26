@@ -1,17 +1,14 @@
-# Design: Daylight
+# Design options
 
-A festival poster printed in daylight. An alternative to "Stage light" (branch `redesign`): same pages, facts and behavior, different look.
+Three designs on one branch, for choosing between. `/` is the chooser; each design lives under `/steps`, `/costumes` or `/close` with every page. Pick one, then drop the prefixes, the chooser and the black bar before it goes live.
 
-## Colors (site.css, scoped to .site)
-- turmeric #f7b719: openings and booking. vermilion #c62a17: main button, dates, video. leaf #124a37: Kuchipudi and her story. ink #26120b: text and footer. White: the page.
-- White text goes on vermilion, leaf and ink, never on turmeric.
+- **Eight Steps** (Shrikhand). Eight standing colors, one photo cutout on each, for the eight beats of a rhythm cycle. Play runs two rounds and rests.
+- **Costumes** (Anybody). A wall of whole, uncropped stage photos. The costume chosen sets the color of every page and is remembered.
+- **Up Close** (Tenor Sans). White, small type, large close crops.
 
-## Type
-Ramaraja (display, English and Telugu) and Hind Guntur (text). Both self-hosted, both made for Telugu.
-
-## The drawn line
-components/Muggu.tsx draws a muggu, the doorstep line drawing of Andhra, around a grid of dots. It is generated, so any size or shape works. It always passes behind the dancer. It draws itself once on the home opening, and around the brass plate as that scrolls in. Reduced motion shows it finished.
+Shared: Hanken Grotesk for text. Layout in site.css, colors and type in designs/themes.css, each home page in its own file, loaded only when opened. Facts in data/, sections in designs/parts.tsx.
 
 ## Rules
-- No small labels above headings, no gradient text, no card grids.
-- Facts live in data/. Quotes must match their linked article exactly.
+- Photos keep their own colors. Cutouts (public/images/steps) had only the outline trimmed.
+- No outdoor photos by Yamini Dalal. No Telugu heading. Quotes match their article word for word.
+- Nothing covers the dancer in the opening. Sound only when asked for. Motion stops by itself.

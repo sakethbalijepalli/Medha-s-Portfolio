@@ -46,7 +46,8 @@ const fmt = (o: Intl.DateTimeFormatOptions) => (s: Show) =>
   new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', ...o }).format(new Date(s.start));
 export const showDay = fmt({ month: 'short', day: 'numeric' });
 export const showWeekday = fmt({ weekday: 'long' });
-export const showTime = fmt({ hour: 'numeric', minute: '2-digit' });
+const clock = fmt({ hour: 'numeric', minute: '2-digit' });
+export const showTime = (s: Show) => clock(s).replace(/\s/, '\u00a0'); // keeps “6:30 PM” on one line
 
 export const mapUrl = (s: Show) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.mapQuery)}`;

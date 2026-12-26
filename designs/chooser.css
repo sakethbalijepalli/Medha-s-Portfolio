@@ -1,0 +1,15 @@
+.choose { min-height: 100vh; padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 5rem); background: #fff; color: #1a1a1a; font: 400 1.125rem/1.5 'Hanken Grotesk', sans-serif; }
+.choose:focus { outline: none; }
+.choose h1 { font-size: clamp(2.2rem, 4.6vw, 4rem); font-weight: 700; line-height: 1.04; letter-spacing: -.03em; max-width: 16ch; text-wrap: balance; }
+.choose h1 + p { margin-top: 1rem; max-width: 46ch; }
+.choose ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; margin-top: 2.5rem; }
+.choose img { display: block; width: 100%; height: auto; border: 1px solid #ddd; }
+.choose a { color: inherit; text-decoration: none; }
+.choose a:hover h2 { text-decoration: underline; text-underline-offset: .2em; }
+.choose a:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 4px; }
+.choose-new h2 { margin: .9rem 0 .2rem; font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+.choose-h { margin-top: 4.5rem; font-size: 1.35rem; font-weight: 700; }
+.choose .choose-old { margin-top: 1.25rem; }
+.choose-old h3 { margin-top: .7rem; font-weight: 700; }
+.choose-old p { color: #555; }
+@media (max-width: 860px) { .choose ul { grid-template-columns: minmax(0, 1fr); } .choose .choose-old { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

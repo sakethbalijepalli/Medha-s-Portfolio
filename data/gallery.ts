@@ -26,20 +26,6 @@ export const SHOOTS: GalleryImage[][][] = [
       { id: 23, src: '/images/gallery/_GMD5427.jpg', alt: 'Medha bent forward, one hand raised, in violet light', w: 1635, h: 2400 },
     ],
   ],
-  // The green kurta, outdoors
-  [
-    [
-      { id: 19, src: '/images/gallery/medha-yamini-dalal-photography-42.jpg', alt: 'Medha seen from behind, dancing in a stone archway above a fountain', w: 2400, h: 1597 },
-      { id: 22, src: '/images/gallery/medha-yamini-dalal-photography-50.jpg', alt: 'Medha balanced on one leg against a gray stone wall', w: 1597, h: 2400 },
-    ],
-    [
-      { id: 2, src: '/images/gallery/medha-yamini-dalal-photography-29.jpg', alt: 'Medha stepping forward with one arm raised on a red brick terrace', w: 1597, h: 2400 },
-      { id: 5, src: '/images/gallery/medha-yamini-dalal-photography-24.jpg', alt: 'Medha beside a carved stone wall, one hand in a mudra', w: 1597, h: 2400 },
-      { id: 8, src: '/images/gallery/medha-yamini-dalal-photography-36.jpg', alt: 'Medha extending one leg and arm on a brick terrace', w: 1597, h: 2400 },
-      { id: 11, src: '/images/gallery/medha-yamini-dalal-photography-38.jpg', alt: 'Medha with arms arched overhead before wide stone steps', w: 1597, h: 2400 },
-      { id: 15, src: '/images/gallery/medha-yamini-dalal-photography-35.jpg', alt: 'Medha with arms wide and one leg lifted on a brick terrace', w: 1597, h: 2400 },
-    ],
-  ],
   // The sea-green sari, on stage
   [
     [

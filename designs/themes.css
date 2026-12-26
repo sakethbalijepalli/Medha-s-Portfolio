@@ -1,0 +1,48 @@
+@font-face { font-family: 'Hanken Grotesk'; src: url('/fonts/hanken-grotesk-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Shrikhand'; src: url('/fonts/shrikhand-400-latin.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Anybody'; src: url('/fonts/anybody-latin.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+@font-face { font-family: 'Tenor Sans'; src: url('/fonts/tenor-sans-400-latin.woff2') format('woff2'); font-display: swap; }
+
+/* open: page openings. main: headings, buttons, video. deep: dark sections. hi: highlights on dark. */
+.site { position: relative; --open: #fff; --on-open: #1d1430; --main: #b3122d; --deep: #2a1240; --hi: #ffb52e; --ink: #1d1430; --soft: #5b5166; --rule: #ddd6e2; --display: 'Hanken Grotesk', sans-serif; }
+.site .btn-red { background: var(--btn, var(--main)); color: var(--on-btn, #fff); }
+.site .btn-red:hover { background: var(--ink); color: #fff; }
+.top-solid :focus-visible, .page-head :focus-visible, .contact-words :focus-visible { outline-color: currentColor; }
+.waiting { min-height: 100vh; }
+
+/* The bar that moves between designs. Preview only. */
+.switch { position: relative; z-index: 60; display: flex; gap: 0 1.5rem; overflow-x: auto; padding: 0 clamp(1rem, 5vw, 5rem); background: #111; color: #fff; font: 500 .9375rem/1.2 'Hanken Grotesk', sans-serif; scrollbar-width: none; }
+.switch a { flex: none; padding: .85rem 0; color: #fff; text-decoration: none; }
+.switch a:hover, .switch a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
+.switch :focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+
+/* The menu has its own strip, so it never sits on a photo */
+.site[data-design='steps'] .top, .site[data-design='costumes'] .top { background: var(--open); color: var(--on-open); }
+.site[data-design='steps'] .top { background: var(--ink); color: #fff; }
+.site[data-design='steps'] .top nav.is-open { background: var(--ink); color: #fff; }
+
+/* Eight Steps */
+.site[data-design='steps'] { --open: #0f5f6b; --on-open: #fff; --main: #c2185b; --deep: #1f3a93; --hi: #ffc247; --ink: #1c1233; --display: 'Shrikhand', serif; }
+.site[data-design='steps'] :is(h1, h2, h3) { line-height: 1.02; }
+.site[data-design='steps'] .quote blockquote { line-height: 1.12; font-size: clamp(2rem, 5vw, 4.4rem); }
+.site[data-design='steps'] .reviews blockquote { line-height: 1.16; }
+
+/* Costumes: colors taken from each silk */
+.site[data-design='costumes'] { --display: 'Anybody', sans-serif; --open: #4a1c78; --on-open: #fff; --main: #9a3a10; --deep: #21104a; --hi: #f3a868; --ink: #1d0f33; }
+.site[data-costume='sea'] { --open: #93e2c6; --on-open: #08281f; --main: #0b6650; --deep: #07382b; --hi: #93e2c6; --ink: #08281f; --soft: #3f5f55; --rule: #cfe2da; }
+.site[data-costume='red'] { --open: #c9152a; --on-open: #fff; --main: #1b39b5; --deep: #101f6b; --hi: #ffbe55; --ink: #150f2e; }
+.site[data-design='costumes'] :is(h1, h2, h3), .site[data-design='costumes'] :is(blockquote, .top-name, .tour-dates time, .show time strong, .stages li strong, .programme li strong) { font-weight: 800; font-stretch: 86%; letter-spacing: -.02em; }
+.site[data-design='costumes'] .top nav.is-open a { font-weight: 800; }
+
+/* Up Close */
+.site[data-design='close'] { --open: #fff; --on-open: #221a1e; --main: #a3122c; --deep: #40101c; --hi: #f6b9c1; --ink: #221a1e; --soft: #675a60; --rule: #e6dfe2; --display: 'Tenor Sans', sans-serif; font-size: 1.0625rem; }
+.site[data-design='close'] h1 { font-size: clamp(2.4rem, 4.6vw, 4rem); }
+.site[data-design='close'] h2 { font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.12; }
+.site[data-design='close'] h3 { font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: 1.2; }
+.site[data-design='close'] .btn { border-radius: 0; }
+.site[data-design='close'] .show time strong { font-size: 2.2rem; line-height: 1.2; }
+.site[data-design='close'] :is(.quote, .reviews) blockquote { font-size: clamp(1.6rem, 2.9vw, 2.6rem); line-height: 1.32; }
+.site[data-design='close'] .tour-dates .is-next { background: none; color: var(--main); margin-inline: 0; padding-inline: 0; border-bottom: 1px solid var(--main); }
+.site[data-design='close'] .show-state { background: none; color: var(--main); padding: 0; }
+.site[data-design='close'] .video .btn { background: #fff; color: var(--ink); }
+.site[data-design='close'] :is(.subscribe-row input, .field :is(input, select, textarea)) { border-radius: 0; }
