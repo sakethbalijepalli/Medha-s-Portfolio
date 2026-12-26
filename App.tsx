@@ -1,6 +1,6 @@
-
-import React, { useState, useCallback, useEffect } from 'react';
-import { ThemeProvider } from './contexts/ThemeContext';
+import React, { useEffect } from 'react';
+import './site.css';
+import { Router, usePath, Link } from './lib/router';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -11,56 +11,45 @@ import Press from './pages/Press';
 import Gallery from './pages/Gallery';
 import Contact from './pages/Contact';
 
-export type Page = 'Home' | 'About' | 'Gallery' | 'Highlights' | 'Upcoming' | 'Press' | 'Contact';
+const NotFound: React.FC = () => (
+  <section className="page-head">
+    <h1>This page isn’t here</h1>
+    <p className="lede">The link may be old. Everything on the site is one step from the home page.</p>
+    <Link className="btn btn-red" href="/">Go to the home page</Link>
+  </section>
+);
 
-const TITLES: Record<Page, string> = {
-  Home:       'Medha Srigiri — Kuchipudi Artist',
-  About:      'About — Medha Srigiri',
-  Gallery:    'Gallery — Medha Srigiri',
-  Highlights: 'Performance Highlights — Medha Srigiri',
-  Upcoming:   'Upcoming Performances — Medha Srigiri',
-  Press:      'Press & Media — Medha Srigiri',
-  Contact:    'Contact — Medha Srigiri',
+const ROUTES: Record<string, { title: string; description: string; Page: React.FC }> = {
+  '/': { title: 'Medha Srigiri, Kuchipudi dancer', description: 'Medha Srigiri is a Kuchipudi dancer of the Vempati style, performing in the U.S. and India. Watch her dance, find a show or book a performance.', Page: Home },
+  '/shows': { title: 'Shows | Medha Srigiri', description: 'Dates, venues and tickets for Medha Srigiri’s upcoming performances.', Page: Upcoming },
+  '/performances': { title: 'Performances | Medha Srigiri', description: 'Video and photographs from Medha Srigiri’s Kuchipudi performances in the U.S. and India.', Page: Highlights },
+  '/gallery': { title: 'Gallery | Medha Srigiri', description: 'Photographs of Kuchipudi dancer Medha Srigiri on stage and outdoors.', Page: Gallery },
+  '/press': { title: 'Press | Medha Srigiri', description: 'Reviews and interviews featuring Kuchipudi dancer Medha Srigiri.', Page: Press },
+  '/about': { title: 'About | Medha Srigiri', description: 'Medha Srigiri’s training, teachers, roles and education.', Page: About },
+  '/contact': { title: 'Contact | Medha Srigiri', description: 'Book Medha Srigiri for a performance, workshop, lecture demonstration or collaboration.', Page: Contact },
 };
 
-const App: React.FC = () => {
-  const [currentPage, setCurrentPage] = useState<Page>('Home');
-
-  const handleNavigate = useCallback((page: Page) => {
-    setCurrentPage(page);
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, []);
+const Site: React.FC = () => {
+  const path = usePath();
+  const route = ROUTES[path];
 
   useEffect(() => {
-    document.title = TITLES[currentPage];
-  }, [currentPage]);
+    document.title = route?.title ?? 'Page not found | Medha Srigiri';
+    if (!route) return;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', route.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://medhasrigiri.com${path === '/' ? '/' : path}`);
+  }, [path, route]);
 
-  const renderPage = () => {
-    switch (currentPage) {
-      case 'Home':       return <Home onNavigate={handleNavigate} />;
-      case 'About':      return <About />;
-      case 'Gallery':    return <Gallery />;
-      case 'Highlights': return <Highlights />;
-      case 'Upcoming':   return <Upcoming />;
-      case 'Press':      return <Press />;
-      case 'Contact':    return <Contact />;
-      default:           return <Home onNavigate={handleNavigate} />;
-    }
-  };
-
+  const Page = route?.Page ?? NotFound;
   return (
-    <ThemeProvider>
-      <div className="min-h-screen flex flex-col font-sans text-gray-800 dark:text-gray-200">
-        <Header currentPage={currentPage} onNavigate={handleNavigate} />
-        <main className="flex-grow">
-          <div className="page-wrapper">
-            {renderPage()}
-          </div>
-        </main>
-        <Footer onNavigate={handleNavigate} />
-      </div>
-    </ThemeProvider>
+    <div className="site">
+      <a className="skip" href="#main">Skip to content</a>
+      <Header />
+      <main id="main" tabIndex={-1}><Page key={path} /></main>
+      <Footer />
+    </div>
   );
 };
 
+const App: React.FC = () => <Router><Site /></Router>;
 export default App;

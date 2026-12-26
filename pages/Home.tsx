@@ -1,208 +1,128 @@
+import React, { useState } from 'react';
+import { Link } from '../lib/router';
+import Video from '../components/Video';
+import { useNow } from '../components/ShowList';
+import { PERFORMANCES } from '../data/performances';
+import { REVIEWS } from '../data/press';
+import { VIDEOS } from '../data/videos';
+import { SHOWS, TOUR, isOn, nextShow, showDay, showTime } from '../data/tour';
+import { mediumSrc } from '../data/gallery';
 
-import React, { useState, useEffect, useRef } from 'react';
-import type { Page } from '../App';
-import { HIGHLIGHTS } from './Highlights';
+const STRIP = [
+  ['_GMD5554.jpg', 'Medha with arms crossed before her face, eyes wide'],
+  ['_GMD3298.jpg', 'Medha in a long side lunge in blue stage light'],
+  ['4M1A1082.jpg', 'Medha standing with hands on hips in a sea-green sari'],
+  ['medha-yamini-dalal-photography-50.jpg', 'Medha balanced on one leg against a gray stone wall'],
+];
 
-interface HomeProps {
-  onNavigate: (page: Page) => void;
-}
-
-const Home: React.FC<HomeProps> = ({ onNavigate }) => {
-  const [scrollY, setScrollY] = useState(0);
-  const heroRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    let rafId = 0;
-    const handleScroll = () => {
-      rafId = requestAnimationFrame(() => setScrollY(window.scrollY));
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      cancelAnimationFrame(rafId);
-    };
-  }, []);
-
+const PerformanceStage: React.FC = () => {
+  const [active, setActive] = useState(0);
   return (
-    <div>
-      {/* ── Parallax Hero ── */}
-      <section ref={heroRef} className="relative h-screen overflow-hidden">
-        <img
-          src="/images/Home_page_photo.JPG"
-          alt="Medha Srigiri performing Kuchipudi"
-          className="parallax-hero absolute inset-0 w-full h-full object-cover object-top scale-110"
-          style={{ transform: `translateY(${scrollY * 0.38}px) scale(1.12)` }}
-          loading="eager"
-        />
-        {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/70 z-10" />
-
-        {/* Hero content */}
-        <div className="relative z-20 h-full flex flex-col items-center justify-center text-center px-6">
-          <p
-            className="text-gold-400 uppercase tracking-[0.4em] text-xs md:text-sm font-light mb-5 animate-fade-in-slow"
-            style={{ animationDelay: '200ms' }}
-          >
-            Kuchipudi Artist
-          </p>
-          <h1
-            className="font-display text-6xl md:text-8xl lg:text-9xl font-light text-white leading-none tracking-tight animate-fade-in-slow"
-            style={{ animationDelay: '500ms' }}
-          >
-            Medha
-            <br />
-            <span className="italic font-semibold text-gold-gradient">Srigiri</span>
-          </h1>
-          <p
-            className="mt-6 text-white/70 text-base md:text-lg font-light tracking-widest animate-fade-in-slow"
-            style={{ animationDelay: '900ms' }}
-          >
-            Performer · Choreographer · Educator
-          </p>
-
-          {/* CTAs */}
-          <div
-            className="mt-10 flex flex-col sm:flex-row gap-4 animate-slide-in-up"
-            style={{ animationDelay: '1200ms' }}
-          >
-            <button
-              onClick={() => onNavigate('Upcoming')}
-              className="px-8 py-3 bg-gold-500 hover:bg-gold-400 text-white text-sm font-medium tracking-widest uppercase transition-colors duration-300 rounded-full"
-            >
-              Upcoming Shows
+    <section className="stage" aria-labelledby="stage-h">
+      <h2 id="stage-h">On stage</h2>
+      <div className="stage-view">
+        {PERFORMANCES.map((p, i) => (
+          <img key={p.title} src={p.imageUrl} alt={i === active ? p.alt : ''} aria-hidden={i !== active} className={i === active ? 'is-lit' : ''} loading="lazy" />
+        ))}
+      </div>
+      <ul className="stage-list">
+        {PERFORMANCES.map((p, i) => (
+          <li key={p.title}>
+            <button aria-pressed={i === active} onClick={() => setActive(i)} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}>
+              <strong>{p.title}</strong><span>{p.location}, {p.date}</span>
             </button>
-            <button
-              onClick={() => onNavigate('Contact')}
-              className="px-8 py-3 border border-white/60 hover:border-white text-white text-sm font-medium tracking-widest uppercase transition-colors duration-300 rounded-full backdrop-blur-sm"
-            >
-              Book · Collaborate
-            </button>
-          </div>
-        </div>
-
-        {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-white/50 animate-pulse-soft">
-          <span className="text-[10px] tracking-[0.3em] uppercase">Scroll</span>
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 9l-7 7-7-7" />
-          </svg>
-        </div>
-      </section>
-
-
-      {/* ── About teaser ── */}
-      <section className="py-24 md:py-32 bg-white dark:bg-gray-950">
-        <div className="container mx-auto px-6 max-w-4xl text-center">
-          <p className="ornament text-gray-400 text-sm tracking-widest uppercase mb-8">
-            About Medha
-          </p>
-          <h2 className="font-display text-4xl md:text-5xl font-light text-gray-900 dark:text-white leading-tight mb-8">
-            Rooted in tradition,<br />
-            <span className="italic text-gold-500">alive in every movement.</span>
-          </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-400 font-light leading-relaxed max-w-2xl mx-auto mb-10">
-            Trained for over 17 years in the Vempati style, Medha Srigiri brings Kuchipudi to stages
-            across the U.S. and India — balancing a career in healthcare strategy with an uncompromising
-            commitment to the classical arts.
-          </p>
-          <button
-            onClick={() => onNavigate('About')}
-            className="text-gold-500 dark:text-gold-400 text-sm font-medium tracking-widest uppercase hover:underline underline-offset-4 transition-all"
-          >
-            Read her story →
-          </button>
-        </div>
-      </section>
-
-      {/* ── Performance highlights teaser ── */}
-      <section className="py-24 bg-gray-50 dark:bg-gray-900/50">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-14">
-            <p className="ornament text-gray-400 text-sm tracking-widest uppercase mb-4">
-              On Stage
-            </p>
-            <h2 className="font-display text-4xl md:text-5xl font-light text-gray-900 dark:text-white">
-              Performance <span className="italic text-gold-500">Highlights</span>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {HIGHLIGHTS.slice(0, 3).map((card, i) => (
-              <div
-                key={card.title}
-                className="group relative bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-500 animate-slide-in-up cursor-pointer"
-                style={{ animationDelay: `${i * 150}ms` }}
-                onClick={() => onNavigate('Highlights')}
-              >
-                <div className="aspect-[4/3] overflow-hidden">
-                  <img
-                    src={card.imageUrl}
-                    alt={card.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
-                  />
-                </div>
-                <div className="p-6">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] tracking-widest uppercase text-gold-500 font-medium">{card.location}</span>
-                    <span className="text-[10px] text-gray-400">{card.date}</span>
-                  </div>
-                  <h3 className="font-display text-2xl font-semibold mt-1 text-gray-900 dark:text-white">{card.title}</h3>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center mt-10">
-            <button
-              onClick={() => onNavigate('Highlights')}
-              className="text-gold-500 dark:text-gold-400 text-sm font-medium tracking-widest uppercase hover:underline underline-offset-4 transition-all"
-            >
-              View all highlights →
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Press quote strip ── */}
-      <section className="py-20 bg-gray-950 dark:bg-black">
-        <div className="container mx-auto px-6 max-w-3xl text-center">
-          <svg className="w-8 h-8 text-gold-500 mx-auto mb-6 opacity-60" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-          </svg>
-          <blockquote className="font-display text-2xl md:text-3xl font-light italic text-white leading-relaxed">
-            "A true torchbearer of the Kuchipudi tradition, infusing classical purity
-            with a contemporary sensibility."
-          </blockquote>
-          <p className="mt-6 text-gold-400 text-sm tracking-widest uppercase">
-            The New Indian Express
-          </p>
-        </div>
-      </section>
-
-      {/* ── Contact CTA ── */}
-      <section className="py-24 bg-white dark:bg-gray-950 text-center">
-        <div className="container mx-auto px-6">
-          <p className="ornament text-gray-400 text-sm tracking-widest uppercase mb-6">
-            Let's Connect
-          </p>
-          <h2 className="font-display text-4xl md:text-5xl font-light text-gray-900 dark:text-white mb-6">
-            Interested in a <span className="italic text-gold-500">collaboration?</span>
-          </h2>
-          <p className="text-gray-600 dark:text-gray-400 max-w-xl mx-auto mb-8">
-            For bookings, workshops, and creative partnerships — reach out and Medha will be in touch.
-          </p>
-          <button
-            onClick={() => onNavigate('Contact')}
-            className="px-10 py-4 bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-sm font-medium tracking-widest uppercase hover:bg-gold-500 dark:hover:bg-gold-400 dark:hover:text-white transition-colors duration-300 rounded-full"
-          >
-            Get in touch
-          </button>
-        </div>
-      </section>
-    </div>
+          </li>
+        ))}
+      </ul>
+      <Link className="more" href="/performances">See all performances</Link>
+    </section>
   );
 };
 
+const Home: React.FC = () => {
+  const now = useNow();
+  const next = nextShow(now);
+  const cities = [...new Set(SHOWS.map(s => s.city))];
+  return (
+    <>
+      <section className="hero">
+        <img className="hero-photo" src="/images/Home_page_photo.JPG" width={1920} height={1280} fetchPriority="high" alt="Medha in a green silk sari at dusk, one hand raised to her ear, a lit temple on the hill behind her" />
+        <h1>Medha Srigiri</h1>
+        <div className="hero-foot">
+          <p>Kuchipudi dancer, performing in the U.S. and India.</p>
+          <div className="btns">
+            <Link className="btn btn-red" href="/contact">Book Medha</Link>
+            <a className="btn btn-line" href="#watch">Watch her dance</a>
+          </div>
+        </div>
+      </section>
+
+      {next && (
+        <section className="tour" aria-labelledby="tour-h">
+          <div className="tour-words">
+            <h2 id="tour-h">{TOUR.name}</h2>
+            <p className="lede">
+              A one-hour duet with Bharatanatyam dancer {TOUR.partner}. {SHOWS.length} shows across {cities.slice(0, -1).join(', ')} and {cities.at(-1)}.
+            </p>
+            <p className="tour-next">
+              <strong>{isOn(next, now) ? 'On now' : `Next show: ${showDay(next)}, ${showTime(next)} India time`}</strong>
+              {next.venue}, {next.city}. {next.entry}.
+            </p>
+            <Link className="btn btn-light" href="/shows">See all dates</Link>
+          </div>
+          <div className="tour-pair">
+            <figure><img src="/images/tour/medha-hero.jpg" width={750} height={914} loading="lazy" alt="Medha on stage in a maroon and gold sari, eyes wide" /><figcaption>Medha Srigiri, Kuchipudi</figcaption></figure>
+            <figure><img src="/images/tour/swathi-hero.jpg" width={750} height={938} loading="lazy" alt="Swathi in a purple and blue costume, jasmine in her hair, one hand at her chin" /><figcaption>Swathi Krishnakumar, Bharatanatyam</figcaption></figure>
+          </div>
+        </section>
+      )}
+
+      <section className="form-of" aria-labelledby="form-h">
+        <div className="form-words">
+          <p className="telugu" lang="te" aria-hidden="true">కూచిపూడి</p>
+          <h2 id="form-h">Kuchipudi is theatre you can hear</h2>
+          <p>It is a classical dance-drama from Andhra Pradesh, named after the village where it began. Expect quick, buoyant footwork and stories told with the whole face.</p>
+          <p>In the Tarangam, the dancer performs on the rim of a brass plate.</p>
+        </div>
+        <img src="/images/gallery/_GMD5036.jpg" width={2400} height={1600} loading="lazy" alt="Medha’s feet on the rim of a brass plate, ankle bells tied" />
+      </section>
+
+      <section className="watch" id="watch" aria-labelledby="watch-h">
+        <h2 id="watch-h">Watch her dance</h2>
+        <Video video={VIDEOS[0]} />
+      </section>
+
+      <PerformanceStage />
+
+      <section className="quote" aria-label="Review">
+        <blockquote>“{REVIEWS[1].quote}”</blockquote>
+        <p><a href={REVIEWS[1].link} target="_blank" rel="noopener noreferrer">{REVIEWS[1].source}</a>, on {REVIEWS[1].about}</p>
+        <Link className="more" href="/press">Read more reviews</Link>
+      </section>
+
+      <section className="her" aria-labelledby="her-h">
+        <img src="/images/gallery/Picsart_24-04-21_11-28-33-465.jpg" width={1600} height={2400} loading="lazy" alt="Black and white portrait of Medha with both arms raised, hands in mudras" />
+        <div>
+          <h2 id="her-h">Two careers, one discipline</h2>
+          <p>Medha has trained in the Vempati style for over 17 years. She works full-time in healthcare strategy and holds a Master’s in Kuchipudi from Aria University.</p>
+          <Link className="btn btn-red" href="/about">Read her story</Link>
+        </div>
+      </section>
+
+      <section className="strip" aria-labelledby="strip-h">
+        <h2 id="strip-h">Up close</h2>
+        <div className="strip-row">
+          {STRIP.map(([f, alt]) => <img key={f} src={mediumSrc(`/images/gallery/${f}`)} alt={alt} width={960} height={1440} loading="lazy" />)}
+        </div>
+        <Link className="more" href="/gallery">Open the gallery</Link>
+      </section>
+
+      <section className="book" aria-labelledby="book-h">
+        <h2 id="book-h">Bring Medha to your stage</h2>
+        <p className="lede">Solo performances, lecture demonstrations, workshops, choreography and collaborations.</p>
+        <Link className="btn btn-light" href="/contact">Send a booking request</Link>
+      </section>
+    </>
+  );
+};
 export default Home;

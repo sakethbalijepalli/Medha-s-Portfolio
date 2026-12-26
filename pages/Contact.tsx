@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import emailjs from '@emailjs/browser';
 import { PhoneInput } from 'react-international-phone';
 import 'react-international-phone/style.css';
-import { SOCIAL_LINKS } from '../constants';
+import { EMAIL } from '../constants';
 import { isValidEmail } from '../lib/validation';
 import { subscribe } from '../lib/subscribe';
 
@@ -55,8 +55,9 @@ const SUBJECTS = [
 
 const RecaptchaWidget: React.FC<{
   onToken: (token: string) => void;
+  onFail: () => void;
   resetRef: React.MutableRefObject<() => void>;
-}> = ({ onToken, resetRef }) => {
+}> = ({ onToken, onFail, resetRef }) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -76,7 +77,7 @@ const RecaptchaWidget: React.FC<{
         sitekey: RECAPTCHA_SITE_KEY,
         callback: onToken,
         'expired-callback': () => onToken(''),
-        'error-callback':   () => onToken(''),
+        'error-callback':   () => { onToken(''); onFail(); },
       });
       resetRef.current = () => {
         if (widgetId !== null && window.grecaptcha) {
@@ -89,6 +90,13 @@ const RecaptchaWidget: React.FC<{
     if (window.grecaptcha?.render) {
       renderWidget();
     } else {
+      if (!document.getElementById('recaptcha-js')) {
+        const script = document.createElement('script');
+        script.id = 'recaptcha-js';
+        script.src = 'https://www.google.com/recaptcha/api.js?render=explicit';
+        script.async = true;
+        document.head.appendChild(script);
+      }
       // Poll until the reCAPTCHA script loads (max 10 s)
       let attempts = 0;
       intervalId = setInterval(() => {
@@ -99,6 +107,7 @@ const RecaptchaWidget: React.FC<{
         } else if (++attempts >= 50) {
           clearInterval(intervalId!);
           intervalId = null;
+          onFail();
         }
       }, 200);
     }
@@ -109,7 +118,7 @@ const RecaptchaWidget: React.FC<{
       container.innerHTML = '';   // grecaptcha has no remove(); drop the node
       resetRef.current = () => {};
     };
-  }, []); // onToken is setRecaptchaToken — stable across renders
+  }, []); // both callbacks only call state setters, so the first ones stay valid
 
   return <div ref={containerRef} />;
 };
@@ -121,19 +130,19 @@ const Contact: React.FC = () => {
   const [status, setStatus]           = useState<FormStatus>('idle');
   const [errors, setErrors]           = useState<Partial<FormData>>({});
   const [newsletter, setNewsletter]   = useState(false);
-  const [newsletterStatus, setNewsletterStatus] = useState<'idle'|'loading'|'success'>('idle');
-  const [newsletterEmail, setNewsletterEmail]   = useState('');
-  const [newsletterHp, setNewsletterHp]         = useState(''); // honeypot
+  const [captchaMsg, setCaptchaMsg]   = useState<'' | 'needed' | 'failed'>('');
 
   const validate = (): boolean => {
     const errs: Partial<FormData> = {};
-    if (!form.name.trim())    errs.name    = 'Name is required.';
-    if (!form.email.trim())   errs.email   = 'Email is required.';
-    else if (!isValidEmail(form.email)) errs.email = 'Enter a valid email address.';
-    if (!form.subject)        errs.subject = 'Please select a subject.';
-    if (!form.message.trim()) errs.message = 'Message is required.';
+    if (!form.name.trim())    errs.name    = 'Enter your name.';
+    if (!form.email.trim())   errs.email   = 'Enter your email address.';
+    else if (!isValidEmail(form.email)) errs.email = 'Enter a full email address, like name@example.com.';
+    if (!form.subject)        errs.subject = 'Choose a subject.';
+    if (!form.message.trim()) errs.message = 'Write a short message.';
     setErrors(errs);
-    return Object.keys(errs).length === 0;
+    const first = Object.keys(errs)[0];
+    if (first) document.getElementById(`c-${first}`)?.focus();
+    return !first;
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -149,7 +158,7 @@ const Contact: React.FC = () => {
     if (!validate()) return;
 
     if (!recaptchaToken) {
-      alert('Please complete the CAPTCHA verification.');
+      setCaptchaMsg(m => m || 'needed');
       return;
     }
 
@@ -205,293 +214,82 @@ const Contact: React.FC = () => {
     }
   };
 
-  const handleNewsletterSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newsletterEmail) return;
-    setNewsletterStatus('loading');
-    const ok = await subscribe({ email: newsletterEmail, hp: newsletterHp });
-    setNewsletterStatus(ok ? 'success' : 'idle');
-  };
-
-  const inputCls = (field: keyof FormData) =>
-    `w-full px-4 py-3 text-sm bg-gray-50 dark:bg-gray-800 border rounded-lg text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 transition-all ${
-      errors[field]
-        ? 'border-red-400 focus:ring-red-200 dark:focus:ring-red-900'
-        : 'border-gray-200 dark:border-gray-700 focus:border-gold-400 focus:ring-gold-100 dark:focus:ring-gold-900/30'
-    }`;
+  // Shared attributes that tie each field to its label and error.
+  const field = (name: keyof FormData) => ({
+    id: `c-${name}`,
+    name,
+    value: form[name],
+    onChange: handleChange,
+    'aria-invalid': errors[name] ? true : undefined,
+    'aria-describedby': errors[name] ? `c-${name}-err` : undefined,
+  });
+  const err = (name: keyof FormData) =>
+    errors[name] && <p className="form-err" id={`c-${name}-err`}>{errors[name]}</p>;
 
   return (
-    <div className="pt-24 md:pt-28 pb-20">
-      <div className="container mx-auto px-6">
+    <div className="contact-page">
+      <section className="contact-words">
+        <h1>Book Medha</h1>
+        <p className="lede">Tell her about your event, workshop or idea. Press and general questions are welcome too.</p>
+        <dl>
+          <div><dt>Email</dt><dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd></div>
+          <div><dt>Based in</dt><dd>United States and India</dd></div>
+          <div><dt>Available for</dt><dd>Solo performances, lecture demonstrations, workshops and masterclasses, choreography, collaborations and events, press and interviews</dd></div>
+        </dl>
+      </section>
 
-        {/* Header */}
-        <div className="text-center mb-16">
-          <p className="text-gold-500 text-xs tracking-[0.3em] uppercase mb-3">Reach Out</p>
-          <h1 className="font-display text-5xl md:text-6xl font-light text-gray-900 dark:text-white">
-            Get in <span className="italic text-gold-500">touch</span>
-          </h1>
-          <p className="mt-4 text-gray-500 dark:text-gray-400 max-w-md mx-auto text-base">
-            For bookings, collaborations, press inquiries, or anything else — Medha would love to hear from you.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 max-w-5xl mx-auto animate-slide-in-up">
-
-          {/* ── Left panel ── */}
-          <div className="lg:col-span-2 space-y-10">
-            {/* Email */}
-            <div>
-              <p className="text-xs tracking-widest uppercase text-gray-400 mb-2">Email</p>
-              <a
-                href="mailto:m3dh5.dance@gmail.com"
-                className="font-display text-xl text-gray-900 dark:text-white hover:text-gold-500 dark:hover:text-gold-400 transition-colors"
-              >
-                m3dh5.dance@gmail.com
-              </a>
-            </div>
-
-            {/* Social */}
-            <div>
-              <p className="text-xs tracking-widest uppercase text-gray-400 mb-4">Follow</p>
-              <div className="flex gap-5">
-                {SOCIAL_LINKS.map(s => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    aria-label={s.label}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`text-gray-500 dark:text-gray-400 ${s.hover} transition-colors duration-300`}
-                  >
-                    {s.icon}
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Based in */}
-            <div>
-              <p className="text-xs tracking-widest uppercase text-gray-400 mb-2">Based in</p>
-              <p className="text-gray-700 dark:text-gray-300">United States &amp; India</p>
-            </div>
-
-            {/* Available for */}
-            <div>
-              <p className="text-xs tracking-widest uppercase text-gray-400 mb-3">Available for</p>
-              <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-                {['Solo Performances', 'Lecture Demonstrations', 'Workshops & Masterclasses', 'Choreography', 'Collaboration & Events', 'Press & Interviews'].map(item => (
-                  <li key={item} className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-gold-500 flex-shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <section className="contact-form" aria-label="Contact form">
+        {status === 'success' ? (
+          <div role="status">
+            <h2>Message sent</h2>
+            <p>Thank you. Medha will reply by email.</p>
+            <button className="btn btn-red" onClick={() => setStatus('idle')}>Send another message</button>
           </div>
-
-          {/* ── Form ── */}
-          <div className="lg:col-span-3">
-            {status === 'success' ? (
-              <div className="h-full flex flex-col items-center justify-center text-center py-20 bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-10">
-                <div className="w-16 h-16 rounded-full bg-gold-50 dark:bg-gold-900/20 flex items-center justify-center mb-6">
-                  <svg className="w-8 h-8 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-                <h3 className="font-display text-3xl font-light text-gray-900 dark:text-white mb-3">Message sent!</h3>
-                <p className="text-gray-500 dark:text-gray-400 max-w-xs">
-                  Thank you for reaching out. Medha will get back to you soon.
-                </p>
-                <button
-                  onClick={() => setStatus('idle')}
-                  className="mt-8 text-sm text-gold-500 hover:underline underline-offset-4 font-medium"
-                >
-                  Send another message
-                </button>
-              </div>
-            ) : (
-              <form
-                onSubmit={handleSubmit}
-                noValidate
-                className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-8 md:p-10 space-y-5"
-              >
-                {/* Name + Email */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label className="block text-xs font-medium tracking-widest uppercase text-gray-500 mb-1.5">
-                      Name <span className="text-red-400">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      name="name"
-                      value={form.name}
-                      onChange={handleChange}
-                      placeholder="Your name"
-                      className={inputCls('name')}
-                    />
-                    {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium tracking-widest uppercase text-gray-500 mb-1.5">
-                      Email <span className="text-red-400">*</span>
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={form.email}
-                      onChange={handleChange}
-                      placeholder="your@email.com"
-                      className={inputCls('email')}
-                    />
-                    {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
-                  </div>
-                </div>
-
-                {/* Phone + Subject */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label className="block text-xs font-medium tracking-widest uppercase text-gray-500 mb-1.5">
-                      Phone <span className="text-gray-300">(optional)</span>
-                    </label>
-                    <PhoneInput
-                      defaultCountry="us"
-                      value={form.phone}
-                      onChange={(phone) => setForm(prev => ({ ...prev, phone }))}
-                      forceDialCode
-                      name="phone"
-                      placeholder="Phone number"
-                      className="phone-input"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium tracking-widest uppercase text-gray-500 mb-1.5">
-                      Subject <span className="text-red-400">*</span>
-                    </label>
-                    <select
-                      name="subject"
-                      value={form.subject}
-                      onChange={handleChange}
-                      className={`${inputCls('subject')} appearance-none`}
-                    >
-                      <option value="">Select a subject</option>
-                      {SUBJECTS.map(s => <option key={s} value={s}>{s}</option>)}
-                    </select>
-                    {errors.subject && <p className="text-red-500 text-xs mt-1">{errors.subject}</p>}
-                  </div>
-                </div>
-
-                {/* Message */}
-                <div>
-                  <label className="block text-xs font-medium tracking-widest uppercase text-gray-500 mb-1.5">
-                    Message <span className="text-red-400">*</span>
-                  </label>
-                  <textarea
-                    name="message"
-                    value={form.message}
-                    onChange={handleChange}
-                    rows={5}
-                    placeholder="Tell Medha about your event, vision, or inquiry…"
-                    className={`${inputCls('message')} resize-none`}
-                  />
-                  {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
-                </div>
-
-                {/* Newsletter opt-in */}
-                <label className="flex items-start gap-3 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={newsletter}
-                    onChange={e => setNewsletter(e.target.checked)}
-                    className="mt-0.5 w-4 h-4 accent-gold-500 cursor-pointer"
-                  />
-                  <span className="text-sm text-gray-500 dark:text-gray-400">
-                    Subscribe to Medha's newsletter for show announcements and updates.
-                  </span>
-                </label>
-
-                {/* reCAPTCHA — mounts/unmounts with the form so the widget always re-renders */}
-                <div>
-                  <p className="text-xs tracking-widest uppercase text-gray-400 mb-2">Verification</p>
-                  <div className="min-h-[78px]">
-                    <RecaptchaWidget onToken={setRecaptchaToken} resetRef={recaptchaResetRef} />
-                  </div>
-                  {!recaptchaToken && (
-                    <p className="text-xs text-gray-400 mt-2">
-                      Please complete the security check above before sending.
-                    </p>
-                  )}
-                </div>
-
-                {/* Submit */}
-                <button
-                  type="submit"
-                  disabled={status === 'loading'}
-                  className="w-full py-4 bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-sm font-medium tracking-widest uppercase rounded-xl hover:bg-gold-500 dark:hover:bg-gold-400 dark:hover:text-white disabled:opacity-60 transition-colors duration-300"
-                >
-                  {status === 'loading' ? 'Sending…' : 'Send Message'}
-                </button>
-
-                {status === 'error' && (
-                  <p className="text-red-500 text-sm text-center">
-                    Something went wrong. Please try again or email directly.
-                  </p>
-                )}
-
-                <p className="text-[10px] text-gray-400 text-center leading-relaxed">
-                  Protected by reCAPTCHA — Google's{' '}
-                  <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-gold-500">Privacy Policy</a>{' '}and{' '}
-                  <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" className="underline hover:text-gold-500">Terms</a>{' '}apply. Your information is never shared with third parties.
-                </p>
-              </form>
-            )}
-          </div>
-        </div>
-
-        {/* ── Newsletter Section ── */}
-        <div className="mt-20 max-w-2xl mx-auto bg-gray-950 dark:bg-black rounded-2xl p-8 md:p-10 text-center">
-          <p className="text-gold-400 text-xs tracking-[0.3em] uppercase mb-3">Newsletter</p>
-          <h2 className="font-display text-2xl md:text-3xl font-light text-white mb-2">
-            Stay in the loop
-          </h2>
-          <p className="text-gray-400 text-sm mb-6">
-            New shows, rehearsal journals, and dance conversations — straight to your inbox.
-          </p>
-
-          {newsletterStatus === 'success' ? (
-            <p className="text-gold-400 font-light">You're subscribed — thank you!</p>
-          ) : (
-            <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              {/* Honeypot — hidden from real users; bots that fill it are dropped server-side */}
-              <input
-                type="text"
-                name="hp"
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden="true"
-                value={newsletterHp}
-                onChange={e => setNewsletterHp(e.target.value)}
-                style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
+        ) : (
+          <form onSubmit={handleSubmit} noValidate>
+            <div className="field"><label htmlFor="c-name">Name</label><input type="text" autoComplete="name" required {...field('name')} />{err('name')}</div>
+            <div className="field"><label htmlFor="c-email">Email</label><input type="email" autoComplete="email" required {...field('email')} />{err('email')}</div>
+            <div className="field">
+              <label htmlFor="c-phone">Phone (optional)</label>
+              <PhoneInput
+                defaultCountry="us" value={form.phone} forceDialCode className="phone-input"
+                onChange={phone => setForm(prev => ({ ...prev, phone }))}
+                inputProps={{ id: 'c-phone', name: 'phone', autoComplete: 'tel' }}
               />
-              <input
-                type="email"
-                required
-                value={newsletterEmail}
-                onChange={e => setNewsletterEmail(e.target.value)}
-                placeholder="your@email.com"
-                className="flex-1 px-5 py-3 rounded-full bg-white/10 border border-white/20 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-gold-400 transition-colors"
+            </div>
+            <div className="field">
+              <label htmlFor="c-subject">Subject</label>
+              <select required {...field('subject')}>
+                <option value="">Choose a subject</option>
+                {SUBJECTS.map(s => <option key={s} value={s}>{s}</option>)}
+              </select>
+              {err('subject')}
+            </div>
+            <div className="field field-wide"><label htmlFor="c-message">Message</label><textarea rows={6} required {...field('message')} />{err('message')}</div>
+            <label className="check field-wide">
+              <input type="checkbox" checked={newsletter} onChange={e => setNewsletter(e.target.checked)} />
+              Email me when new shows are announced
+            </label>
+            <div className="captcha field-wide">
+              <RecaptchaWidget
+                onToken={t => { setRecaptchaToken(t); if (t) setCaptchaMsg(''); }}
+                onFail={() => setCaptchaMsg('failed')}
+                resetRef={recaptchaResetRef}
               />
-              <button
-                type="submit"
-                disabled={newsletterStatus === 'loading'}
-                className="flex-shrink-0 px-6 py-3 bg-gold-500 hover:bg-gold-400 disabled:opacity-60 text-white text-sm font-medium tracking-widest uppercase rounded-full transition-colors duration-300"
-              >
-                {newsletterStatus === 'loading' ? 'Subscribing…' : 'Subscribe'}
-              </button>
-            </form>
-          )}
-        </div>
-
-      </div>
+              {captchaMsg && (
+                <p className="form-err" role="alert">
+                  {captchaMsg === 'needed' ? 'Tick “I’m not a robot” before sending.' : <>The security check didn’t load. Reload the page, or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</>}
+                </p>
+              )}
+            </div>
+            <div className="field-wide">
+              <button className="btn btn-red" type="submit" disabled={status === 'loading'}>{status === 'loading' ? 'Sending…' : 'Send message'}</button>
+              {status === 'error' && <p className="form-err" role="alert">Your message wasn’t sent, and it’s still here. Try again, or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>}
+              <p className="fine">Protected by reCAPTCHA. Google’s <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms</a> apply. Your information is never shared with third parties.</p>
+            </div>
+          </form>
+        )}
+      </section>
     </div>
   );
 };
