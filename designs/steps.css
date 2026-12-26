@@ -8,7 +8,7 @@
 .eight li:nth-child(8n+5) { --c: #ff8a5c; }
 .eight li:nth-child(8n+6) { --c: #0c7f6a; }
 .eight li:nth-child(8n+7) { --c: #3a1a6e; }
-.eight li:nth-child(8n+8) { --c: #f4a3c0; }
+.eight li:nth-child(8n+8) { --c: #7d1436; }
 .eight li button { position: absolute; inset: 0; width: 100%; overflow: hidden; cursor: pointer; }
 .eight li button:focus-visible { outline: 4px solid #fff; outline-offset: -8px; }
 /* Everyone stands on one floor. Wide poses give way to the width of their panel. */

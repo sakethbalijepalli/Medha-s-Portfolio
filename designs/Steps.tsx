@@ -9,7 +9,7 @@ const POSES = [
   { id: 'sea-stand', w: 465, h: 1100, tall: 1, alt: 'standing with hands on hips in a sea-green sari' },
   { id: 'violet-lunge', w: 745, h: 606, tall: 0.6, alt: 'in a deep side lunge in purple silk' },
   { id: 'red-lift', w: 440, h: 1100, tall: 1.12, alt: 'on one leg, one arm raised, in red and blue' },
-  { id: 'sea-seat', w: 703, h: 757, tall: 0.66, alt: 'seated in a sea-green sari, fingers shaping a flower' },
+  { id: 'sea-seat', w: 703, h: 757, tall: 0.66, alt: 'seated in a sea-green sari, both hands extended' },
   { id: 'violet-reach', w: 472, h: 1100, tall: 1.14, alt: 'stepping with one arm high in purple silk' },
   { id: 'red-seat', w: 704, h: 789, tall: 0.64, alt: 'seated cross-legged in red and blue' },
   { id: 'pink-step', w: 488, h: 730, tall: 0.98, alt: 'mid-step in a pink sari' },
