@@ -1,6 +1,7 @@
 import React from 'react';
 import ShowList, { useNow } from '../components/ShowList';
 import { Link } from '../lib/router';
+import { PERFORMANCES } from '../data/performances';
 import { PROGRAMME, TOUR, nextShow } from '../data/tour';
 
 const Upcoming: React.FC = () => {
@@ -8,21 +9,24 @@ const Upcoming: React.FC = () => {
   return (
     <div className="shows-page">
       <section className="page-head">
-        <h1>Upcoming shows</h1>
-        {!next && (
+        <h1>Shows</h1>
+        <p className="page-jump"><a href="#upcoming">Upcoming shows</a><a href="#past">Past performances</a></p>
+      </section>
+      <section className="tour-list" id="upcoming" aria-labelledby="dates-h">
+        <h2 id="dates-h">Upcoming shows</h2>
+        {next ? (
+          <>
+            <h3>{TOUR.name}</h3>
+            <p className="lede">A one-hour Kuchipudi and Bharatanatyam duet by Medha Srigiri and {TOUR.partner}. All times are India time.</p>
+            <ShowList />
+          </>
+        ) : (
           <>
             <p className="lede">The {TOUR.name} tour has finished, and no new dates are listed yet. Sign up at the bottom of this page to hear first, or invite Medha to your city.</p>
             <Link className="btn btn-red" href="/contact">Invite Medha</Link>
           </>
         )}
       </section>
-      {next && (
-        <section className="tour-list" aria-labelledby="dates-h">
-          <h2 id="dates-h">{TOUR.name}</h2>
-          <p className="lede">A one-hour Kuchipudi and Bharatanatyam duet by Medha Srigiri and {TOUR.partner}. All times are India time.</p>
-          <ShowList />
-        </section>
-      )}
       <section className="dancers" aria-labelledby="dancers-h">
         <h2 id="dancers-h">The dancers</h2>
         <article>
@@ -44,6 +48,19 @@ const Upcoming: React.FC = () => {
           <a className="more" href={TOUR.site} target="_blank" rel="noopener noreferrer">Full credits on the tour site</a>
         </div>
         <ul>{PROGRAMME.map(p => <li key={p.piece}><strong>{p.piece}</strong><span>{p.by}</span></li>)}</ul>
+      </section>
+      <section className="past" id="past" aria-labelledby="past-h">
+        <h2 id="past-h">Past performances</h2>
+        <ul>
+          {PERFORMANCES.map(p => (
+            <li key={p.title}>
+              <img src={p.imageUrl} alt={p.alt} width={1400} height={933} loading="lazy" />
+              <h3>{p.title}</h3>
+              <p>{p.location}, {p.date}</p>
+            </li>
+          ))}
+        </ul>
+        <Link className="more" href="/performances">Watch her dance</Link>
       </section>
     </div>
   );

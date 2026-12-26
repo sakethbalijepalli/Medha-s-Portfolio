@@ -157,11 +157,14 @@ html:has(.site) { scrollbar-color: var(--vermilion, #c62a17) #fff; background: #
 /* Inner pages */
 .page-head { background: var(--turmeric); padding: clamp(8rem, 14vw, 11rem) var(--gut) clamp(2rem, 4vw, 3.5rem); }
 .page-head .lede { margin-top: 1rem; }
-.page-head .btn { margin-top: 1.75rem; }
+.page-jump { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: 1rem; }
+.page-jump a { padding: .6rem 0; font-weight: 600; text-decoration: underline; }
 
 .tour-list { padding: clamp(2.5rem, 6vw, 5rem) var(--gut) var(--gap); }
 .tour-list h2 { color: var(--vermilion); }
+.tour-list > h3 { margin-top: 1.5rem; font-size: clamp(2.2rem, 4vw, 3.2rem); }
 .tour-list .lede { margin-top: 1rem; }
+.tour-list > .btn { margin-top: 1.75rem; }
 .shows { margin-top: 1.5rem; }
 .show { display: grid; grid-template-columns: 13rem minmax(0, 1fr) auto; gap: .5rem 2rem; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
 .show time { font-size: 1rem; color: var(--soft); }
@@ -179,6 +182,13 @@ html:has(.site) { scrollbar-color: var(--vermilion, #c62a17) #fff; background: #
 .programme ul { display: grid; gap: 1.1rem; }
 .programme li strong { display: block; font: 400 1.9rem/1.1 'Ramaraja', serif; }
 .programme :focus-visible { outline-color: var(--turmeric); }
+.past { padding: var(--gap) var(--gut); }
+.past ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2.5rem 1.5rem; margin: 2rem 0 1.5rem; }
+.past li { grid-column: span 2; }
+.past li:nth-child(-n+2) { grid-column: span 3; }
+.past img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; }
+.past h3 { margin-top: 1rem; font-size: 1.9rem; line-height: 1.05; color: var(--vermilion); }
+.past li p { margin-top: .25rem; color: var(--soft); }
 .links { margin-top: 1.25rem; display: grid; justify-items: start; }
 .links a { padding: .4rem 0; text-decoration: underline; }
 
@@ -304,6 +314,7 @@ html:has(.site) { scrollbar-color: var(--vermilion, #c62a17) #fff; background: #
   .watch { padding-inline: 0; }
   .watch h2, .watch figcaption, .watch > .more { padding-inline: var(--gut); }
   .stages li img { height: 58vw; }
+  .past li:nth-child(n) { grid-column: 1 / -1; }
   .snaps { grid-template-columns: 1fr 1fr; gap: .75rem; }
   .snaps > div { grid-column: 1 / -1; }
   .snaps img:nth-of-type(n) { grid-row: auto; margin-top: 0; }
