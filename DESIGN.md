@@ -1,15 +1,17 @@
-# Design: Stage light
+# Design: Daylight
 
-Dark stage, large photographs, whole sections in the colors of Medha's costumes. Nothing covers the dancer.
+A festival poster printed in daylight. An alternative to "Stage light" (branch `redesign`): same pages, facts and behavior, different look.
 
 ## Colors (site.css, scoped to .site)
-- stage #0e0b16: default ground. aubergine #43173f: shows. peacock #0b4740: Kuchipudi and booking. alta #bd2a1e: reviews and the main button. white: portrait and form.
-- brass #e6b45a: small accents on dark grounds only, never on white.
+- turmeric #f7b719: openings and booking. vermilion #c62a17: main button, dates, video. leaf #124a37: Kuchipudi and her story. ink #26120b: text and footer. White: the page.
+- White text goes on vermilion, leaf and ink, never on turmeric.
 
 ## Type
-Anek Telugu, self-hosted, one family for English and Telugu. Headings are weight 640 at 84% width. Body is 1.125rem.
+Ramaraja (display, English and Telugu) and Hind Guntur (text). Both self-hosted, both made for Telugu.
+
+## The drawn line
+components/Muggu.tsx draws a muggu, the doorstep line drawing of Andhra, around a grid of dots. It is generated, so any size or shape works. It always passes behind the dancer. It draws itself once on the home opening, and around the brass plate as that scrolls in. Reduced motion shows it finished.
 
 ## Rules
 - No small labels above headings, no gradient text, no card grids.
-- One signature motion: stage lights come up on the hero, and a circle of light opens on the chosen performance. Reduced motion turns both off.
 - Facts live in data/. Quotes must match their linked article exactly.

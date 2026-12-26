@@ -18,7 +18,7 @@ const Gallery: React.FC = () => {
       <section className="page-head"><h1>Gallery</h1><p className="lede">Outdoor photographs by Yamini Dalal.</p></section>
       <section className="photos" aria-label="Photographs">
         {PHOTOS.map((p, i) => (
-          <button key={p.id} onClick={() => setIdx(i)}>
+          <button key={p.id} onClick={() => setIdx(i)} style={{ '--r': p.w / p.h } as React.CSSProperties}>
             <img src={mediumSrc(p.src)} alt={p.alt} width={p.w} height={p.h} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
           </button>
         ))}

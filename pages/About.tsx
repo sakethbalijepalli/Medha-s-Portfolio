@@ -1,5 +1,8 @@
 import React from 'react';
 import { Link } from '../lib/router';
+import Muggu, { diamond } from '../components/Muggu';
+
+const BOOK_SHAPE = diamond(9);
 
 const EDUCATION = [
   { degree: 'Master of Arts in Kuchipudi', place: 'Aria University', period: '2023 to 2025', note: 'Research on evolving pedagogies: how to modernize dance education while keeping its classical foundations.' },
@@ -14,7 +17,7 @@ const About: React.FC = () => (
         <h1>Medha has danced the Vempati style for over 17 years</h1>
         <p>Her foundation was built in the United States with <strong>Sujatha Vinjamuri</strong> and her aunt, <strong>Shailaja Akula</strong>. They shaped her technique and her understanding of what the art form is for.</p>
       </div>
-      <img src="/images/gallery/_GMD5568.jpg" width={1600} height={2400} alt="Medha looking up, both hands extended, against a deep blue backdrop" />
+      <img src="/images/gallery/medha-yamini-dalal-photography-50.jpg" width={1600} height={2400} alt="Medha balanced on one leg against a gray stone wall" />
     </section>
     <section className="about-story">
       <h2>A solo debut, then lead roles</h2>
@@ -35,8 +38,9 @@ const About: React.FC = () => (
       <ul>{EDUCATION.map(e => <li key={e.degree}><h3>{e.degree}</h3><p>{e.place}, {e.period}</p>{e.note && <p>{e.note}</p>}</li>)}</ul>
     </section>
     <section className="book">
+      <Muggu size={9} shape={BOOK_SHAPE} />
       <h2>Bring Medha to your stage</h2>
-      <Link className="btn btn-light" href="/contact">Send a booking request</Link>
+      <Link className="btn btn-red" href="/contact">Send a booking request</Link>
     </section>
   </div>
 );

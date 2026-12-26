@@ -15,7 +15,7 @@ const Upcoming: React.FC = () => {
         ) : (
           <>
             <p className="lede">The tour has finished, and no new dates are listed yet. Sign up at the bottom of this page to hear first, or invite Medha to your city.</p>
-            <Link className="btn btn-light" href="/contact">Invite Medha</Link>
+            <Link className="btn btn-red" href="/contact">Invite Medha</Link>
           </>
         )}
       </section>

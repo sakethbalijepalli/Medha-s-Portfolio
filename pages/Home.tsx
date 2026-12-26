@@ -1,54 +1,34 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from '../lib/router';
 import Video from '../components/Video';
+import Muggu, { diamond, ring } from '../components/Muggu';
 import { useNow } from '../components/ShowList';
 import { PERFORMANCES } from '../data/performances';
 import { REVIEWS } from '../data/press';
 import { VIDEOS } from '../data/videos';
-import { SHOWS, TOUR, isOn, nextShow, showDay, showTime } from '../data/tour';
+import { SHOWS, TOUR, isOn, isOver, nextShow, showDay, showTime } from '../data/tour';
 import { mediumSrc } from '../data/gallery';
 
-const STRIP = [
-  ['_GMD5554.jpg', 'Medha with arms crossed before her face, eyes wide'],
-  ['_GMD3298.jpg', 'Medha in a long side lunge in blue stage light'],
-  ['4M1A1082.jpg', 'Medha standing with hands on hips in a sea-green sari'],
-  ['medha-yamini-dalal-photography-50.jpg', 'Medha balanced on one leg against a gray stone wall'],
-];
+const HERO_SHAPE = diamond(11);
+const PLATE_SHAPE = ring(13, 4.3);
+const BOOK_SHAPE = diamond(9);
 
-const PerformanceStage: React.FC = () => {
-  const [active, setActive] = useState(0);
-  return (
-    <section className="stage" aria-labelledby="stage-h">
-      <h2 id="stage-h">On stage</h2>
-      <div className="stage-view">
-        {PERFORMANCES.map((p, i) => (
-          <img key={p.title} src={p.imageUrl} alt={i === active ? p.alt : ''} aria-hidden={i !== active} className={i === active ? 'is-lit' : ''} loading="lazy" />
-        ))}
-      </div>
-      <ul className="stage-list">
-        {PERFORMANCES.map((p, i) => (
-          <li key={p.title}>
-            <button aria-pressed={i === active} onClick={() => setActive(i)} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}>
-              <strong>{p.title}</strong><span>{p.location}, {p.date}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      <Link className="more" href="/performances">See all performances</Link>
-    </section>
-  );
-};
+const SNAPS = [
+  ['medha-yamini-dalal-photography-50.jpg', 'Medha balanced on one leg against a gray stone wall'],
+  ['_GMD5554.jpg', 'Medha with arms crossed before her face, eyes wide'],
+  ['4M1A1082.jpg', 'Medha standing with hands on hips in a sea-green sari'],
+];
 
 const Home: React.FC = () => {
   const now = useNow();
   const next = nextShow(now);
-  const cities = [...new Set(SHOWS.map(s => s.city))];
   return (
     <>
       <section className="hero">
-        <img className="hero-photo" src="/images/Home_page_photo.JPG" width={1920} height={1280} fetchPriority="high" alt="Medha in a green silk sari at dusk, one hand raised to her ear, a lit temple on the hill behind her" />
-        <h1>Medha Srigiri</h1>
-        <div className="hero-foot">
+        <Muggu size={11} shape={HERO_SHAPE} className="hero-muggu" />
+        <img className="hero-photo" src="/images/medha-cutout.webp" width={1200} height={1530} fetchPriority="high" alt="Black and white portrait of Medha looking up, both arms raised, hands in mudras" />
+        <div className="hero-words">
+          <h1>Medha <br />Srigiri</h1>
           <p>Kuchipudi dancer, performing in the U.S. and India.</p>
           <div className="btns">
             <Link className="btn btn-red" href="/contact">Book Medha</Link>
@@ -61,30 +41,40 @@ const Home: React.FC = () => {
         <section className="tour" aria-labelledby="tour-h">
           <div className="tour-words">
             <h2 id="tour-h">{TOUR.name}</h2>
-            <p className="lede">
-              A one-hour duet with Bharatanatyam dancer {TOUR.partner}. {SHOWS.length} shows across {cities.slice(0, -1).join(', ')} and {cities.at(-1)}.
-            </p>
-            <p className="tour-next">
-              <strong>{isOn(next, now) ? 'On now' : `Next show: ${showDay(next)}, ${showTime(next)} India time`}</strong>
-              {next.venue}, {next.city}. {next.entry}.
-            </p>
-            <Link className="btn btn-light" href="/shows">See all dates</Link>
+            <p className="lede">A one-hour duet with Bharatanatyam dancer {TOUR.partner}.</p>
+            <div className="tour-pair">
+              <figure><img src="/images/tour/medha-hero.jpg" width={750} height={914} loading="lazy" alt="Medha on stage in a maroon and gold sari, eyes wide" /><figcaption>Medha Srigiri, Kuchipudi</figcaption></figure>
+              <figure><img src="/images/tour/swathi-hero.jpg" width={750} height={938} loading="lazy" alt="Swathi in a purple and blue costume, jasmine in her hair, one hand at her chin" /><figcaption>Swathi Krishnakumar, Bharatanatyam</figcaption></figure>
+            </div>
           </div>
-          <div className="tour-pair">
-            <figure><img src="/images/tour/medha-hero.jpg" width={750} height={914} loading="lazy" alt="Medha on stage in a maroon and gold sari, eyes wide" /><figcaption>Medha Srigiri, Kuchipudi</figcaption></figure>
-            <figure><img src="/images/tour/swathi-hero.jpg" width={750} height={938} loading="lazy" alt="Swathi in a purple and blue costume, jasmine in her hair, one hand at her chin" /><figcaption>Swathi Krishnakumar, Bharatanatyam</figcaption></figure>
+          <div className="tour-dates">
+            <ol>
+              {SHOWS.filter(s => !isOver(s, now)).map(s => (
+                <li key={s.start} className={s === next ? 'is-next' : ''}>
+                  <time dateTime={s.start}>{showDay(s)}</time>
+                  <div>
+                    <strong>{s.city}</strong>
+                    <span>{s.venue}, {isOn(s, now) ? 'on now' : showTime(s)}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p>All times are India time.</p>
+            <Link className="btn btn-red" href="/shows">Tickets and directions</Link>
           </div>
         </section>
       )}
 
-      <section className="form-of" aria-labelledby="form-h">
-        <div className="form-words">
-          <p className="telugu" lang="te" aria-hidden="true">కూచిపూడి</p>
-          <h2 id="form-h">Kuchipudi is theatre you can hear</h2>
+      <section className="plate" aria-labelledby="form-h">
+        <div className="plate-art">
+          <Muggu size={13} shape={PLATE_SHAPE} />
+          <img src="/images/gallery/_GMD5036.jpg" width={2400} height={1600} loading="lazy" alt="Medha’s feet on the rim of a brass plate, ankle bells tied" />
+        </div>
+        <div className="plate-words">
+          <h2 id="form-h"><span lang="te" className="telugu">కూచిపూడి</span> Kuchipudi is theatre you can hear</h2>
           <p>It is a classical dance-drama from Andhra Pradesh, named after the village where it began. Expect quick, buoyant footwork and stories told with the whole face.</p>
           <p>In the Tarangam, the dancer performs on the rim of a brass plate.</p>
         </div>
-        <img src="/images/gallery/_GMD5036.jpg" width={2400} height={1600} loading="lazy" alt="Medha’s feet on the rim of a brass plate, ankle bells tied" />
       </section>
 
       <section className="watch" id="watch" aria-labelledby="watch-h">
@@ -92,7 +82,17 @@ const Home: React.FC = () => {
         <Video video={VIDEOS[0]} />
       </section>
 
-      <PerformanceStage />
+      <section className="stages" aria-labelledby="stage-h">
+        <div className="stages-head"><h2 id="stage-h">On stage</h2><Link className="more" href="/performances">See all performances</Link></div>
+        <ul tabIndex={0} aria-label="Recent performances, scrolls sideways">
+          {PERFORMANCES.map(p => (
+            <li key={p.title}>
+              <img src={p.imageUrl} alt={p.alt} width={1400} height={933} loading="lazy" />
+              <strong>{p.title}</strong><span>{p.location}, {p.date}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="quote" aria-label="Review">
         <blockquote>“{REVIEWS[1].quote}”</blockquote>
@@ -101,26 +101,24 @@ const Home: React.FC = () => {
       </section>
 
       <section className="her" aria-labelledby="her-h">
-        <img src="/images/gallery/Picsart_24-04-21_11-28-33-465.jpg" width={1600} height={2400} loading="lazy" alt="Black and white portrait of Medha with both arms raised, hands in mudras" />
         <div>
           <h2 id="her-h">Two careers, one discipline</h2>
           <p>Medha has trained in the Vempati style for over 17 years. She works full-time in healthcare strategy and holds a Master’s in Kuchipudi from Aria University.</p>
-          <Link className="btn btn-red" href="/about">Read her story</Link>
+          <Link className="btn btn-line" href="/about">Read her story</Link>
         </div>
+        <img src={mediumSrc('/images/gallery/medha-yamini-dalal-photography-24.jpg')} width={960} height={1443} loading="lazy" alt="Medha beside a carved stone wall, one hand in a mudra" />
       </section>
 
-      <section className="strip" aria-labelledby="strip-h">
-        <h2 id="strip-h">Up close</h2>
-        <div className="strip-row">
-          {STRIP.map(([f, alt]) => <img key={f} src={mediumSrc(`/images/gallery/${f}`)} alt={alt} width={960} height={1440} loading="lazy" />)}
-        </div>
-        <Link className="more" href="/gallery">Open the gallery</Link>
+      <section className="snaps" aria-labelledby="strip-h">
+        <div><h2 id="strip-h">Up close</h2><Link className="more" href="/gallery">Open the gallery</Link></div>
+        {SNAPS.map(([f, alt]) => <img key={f} src={mediumSrc(`/images/gallery/${f}`)} alt={alt} width={960} height={1440} loading="lazy" />)}
       </section>
 
       <section className="book" aria-labelledby="book-h">
+        <Muggu size={9} shape={BOOK_SHAPE} />
         <h2 id="book-h">Bring Medha to your stage</h2>
         <p className="lede">Solo performances, lecture demonstrations, workshops, choreography and collaborations.</p>
-        <Link className="btn btn-light" href="/contact">Send a booking request</Link>
+        <Link className="btn btn-red" href="/contact">Send a booking request</Link>
       </section>
     </>
   );

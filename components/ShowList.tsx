@@ -31,7 +31,7 @@ const ShowList: React.FC = () => {
             </div>
             <div className="show-do">
               {state && <span className="show-state">{state}</span>}
-              {!over && s.tickets && <Ext className="btn btn-light" href={s.tickets} label="Get tickets" venue={s.venue} />}
+              {!over && s.tickets && <Ext className="btn btn-red" href={s.tickets} label="Get tickets" venue={s.venue} />}
               {!over && <Ext href={mapUrl(s)} label="Directions" venue={s.venue} />}
               {!over && <Ext href={calendarUrl(s)} label="Add to calendar" venue={s.venue} />}
             </div>
