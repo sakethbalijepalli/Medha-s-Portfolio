@@ -29,7 +29,7 @@ export const createStage = (canvas: HTMLCanvasElement, { kind, onReady, onLost, 
   const key = new THREE.DirectionalLight(0xfff0d8, kind === 'silk' ? 1.6 : 2.4);
   scene.add(key, key.target);
 
-  let visible = true, frame = 0, last = 0, clock = 0, ready = false, away = 0, awayNow = 0;
+  let visible = true, frame = 0, last = 0, clock = -0.55, ready = false, away = 0, awayNow = 0;
   let speed = 0, idle = 0.16;
   let step: (dt: number) => void;
   let turner: THREE.Object3D | null = null;
@@ -45,7 +45,9 @@ export const createStage = (canvas: HTMLCanvasElement, { kind, onReady, onLost, 
     camera.lookAt(0, 0.46, 0);
     key.position.set(-1.5, 2.4, 2.6);
     step = dt => {
+      // Hold still while the still picture hands over, so the two never show at once
       clock += dt;
+      if (clock < 0) return;
       awayNow += (away - awayNow) * Math.min(1, dt * 7);
       // Once, on arrival: the fan dips and opens, as it does when a dancer bends her knees
       const t = clock < 0.45 ? 1 - ease(clock / 0.45) * 0.42 : 0.58 + 0.42 * ease(Math.min(1, (clock - 0.45) / 1.5));

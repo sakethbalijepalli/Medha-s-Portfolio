@@ -4,7 +4,7 @@ import { canvasTexture, seeded } from './materials';
 // The pleated front of a Kuchipudi costume, which opens like a fan when the dancer bends her knees.
 // Colors from _GMD5036.jpg: violet silk woven with copper thread, so it turns copper at an angle.
 // This one is designed, not copied: the photo shows the pleats folded.
-const PLEATS = 23, ACROSS = 10, ALONG = 30, INNER = 0.1;
+const PLEATS = 23, ACROSS = 10, ALONG = 30, INNER = 0.03;
 
 export interface Silk { group: THREE.Group; set: (open: number, wave: number, time: number) => void; }
 
