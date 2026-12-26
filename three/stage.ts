@@ -30,8 +30,9 @@ export const createStage = (canvas: HTMLCanvasElement, { kind, onReady, onLost, 
   scene.add(key, key.target);
 
   let visible = true, frame = 0, last = 0, clock = -0.55, ready = false, away = 0, awayNow = 0;
-  let speed = 0, idle = 0.16;
-  let step: (dt: number) => void;
+  let speed = 0, rest = 0;
+  // Returns true once nothing is moving, so drawing can stop until the visitor does something
+  let step: (dt: number) => boolean;
   let turner: THREE.Object3D | null = null;
   let ringAll = () => {};
   let hit: THREE.Object3D[] = [];
@@ -47,11 +48,16 @@ export const createStage = (canvas: HTMLCanvasElement, { kind, onReady, onLost, 
     step = dt => {
       // Hold still while the still picture hands over, so the two never show at once
       clock += dt;
-      if (clock < 0) return;
+      if (clock < 0) return false;
       awayNow += (away - awayNow) * Math.min(1, dt * 7);
       // Once, on arrival: the fan dips and opens, as it does when a dancer bends her knees
       const t = clock < 0.45 ? 1 - ease(clock / 0.45) * 0.42 : 0.58 + 0.42 * ease(Math.min(1, (clock - 0.45) / 1.5));
-      silk.set(Math.max(0.12, t * (1 - awayNow * 0.8)), Math.min(1, clock / 2.5), clock);
+      // A ripple follows the opening and each scroll, then dies away
+      if (Math.abs(away - awayNow) > 0.003) rest = Math.min(rest, 1.6);
+      rest += dt;
+      const ripple = Math.min(1, clock / 1.2) * Math.max(0, 1 - Math.max(0, rest - 1.8) / 2.2) ** 2;
+      silk.set(Math.max(0.12, t * (1 - awayNow * 0.8)), ripple, clock);
+      return clock > 2 && rest > 4;
     };
     if (still) silk.set(1, 0, 0);
   } else {
@@ -80,8 +86,12 @@ export const createStage = (canvas: HTMLCanvasElement, { kind, onReady, onLost, 
     ringAll = () => { left.ring(); right.ring(0.9); };
     step = dt => {
       speed *= Math.exp(-dt * 1.5);
-      set.rotation.y += (speed + idle) * dt;
-      left.update(dt); right.update(dt);
+      rest += dt;
+      // A slow turn on arrival, then it waits to be touched
+      const drift = 0.32 * Math.max(0, 1 - rest / 3.6);
+      set.rotation.y += (speed + drift) * dt;
+      const ringing = [left.update(dt), right.update(dt)].some(Boolean);
+      return !ringing && drift === 0 && Math.abs(speed) < 0.01;
     };
   }
 
@@ -90,13 +100,15 @@ export const createStage = (canvas: HTMLCanvasElement, { kind, onReady, onLost, 
     frame = requestAnimationFrame(loop);
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     last = now;
-    step(dt);
+    const settled = step(dt);
     draw();
+    if (settled) { cancelAnimationFrame(frame); frame = 0; }
   };
   const sync = () => {
     cancelAnimationFrame(frame); frame = 0;
     if (visible && !document.hidden && ready && !still) { last = performance.now(); frame = requestAnimationFrame(loop); }
   };
+  const wake = () => { if (!frame) sync(); };
   const resize = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
@@ -125,9 +137,9 @@ export const createStage = (canvas: HTMLCanvasElement, { kind, onReady, onLost, 
   return {
     resize,
     setVisible: on => { if (on !== visible) { visible = on; sync(); } },
-    setScroll: v => { away = v; },
-    turn: amount => { if (turner) speed = Math.max(-7, Math.min(7, speed + amount)); },
-    ring: ringAll,
+    setScroll: v => { if (v !== away) { away = v; if (kind === 'silk') wake(); } },
+    turn: amount => { if (turner) speed = Math.max(-7, Math.min(7, speed + amount)); wake(); },
+    ring: () => { ringAll(); wake(); },
     bellAt: (x, y) => {
       const r = canvas.getBoundingClientRect();
       ray.setFromCamera(new THREE.Vector2(((x - r.left) / r.width) * 2 - 1, 1 - ((y - r.top) / r.height) * 2), camera);

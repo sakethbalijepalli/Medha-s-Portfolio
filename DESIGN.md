@@ -16,6 +16,7 @@ Rozha One (display) and Mukta (text), both self-hosted, both by Indian foundries
 
 ## Rules
 - Medha herself is only ever shown in real photographs, never as a 3D model.
+- Motion settles within about four seconds and only starts again when someone scrolls, drags or presses a button.
 - One live scene per screen. Sound only plays when someone asks for it.
 - No small labels above headings, no gradient text, no card grids.
 - Facts live in data/. Quotes must match their linked article exactly.
