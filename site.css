@@ -215,14 +215,18 @@ html:has(.site) { scrollbar-color: var(--vermilion, #c62a17) #fff; background: #
 .features :focus-visible { outline-color: var(--turmeric); }
 
 /* Rows of equal height, every photo uncropped */
-.photos { display: flex; flex-wrap: wrap; gap: .75rem; padding: clamp(1rem, 3vw, 2.5rem) var(--gut) var(--gap); }
-.photos::after { content: ''; flex: 999 1 0; }
-.photos button { flex: var(--r) 1 calc(var(--r) * 19rem); aspect-ratio: var(--r); overflow: hidden; background: var(--rule); cursor: zoom-in; }
+/* Every row fills the width and no photo is cropped */
+.photos { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(3rem, 7vw, 6.5rem); padding: clamp(1.5rem, 4vw, 3.5rem) var(--gut) var(--gap); }
+.shoot { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.photo-row { display: flex; align-items: flex-start; gap: 1rem; }
+.photos button { display: block; flex: var(--r) 1 0; min-width: 0; aspect-ratio: var(--r); overflow: hidden; background: var(--rule) center / cover no-repeat; cursor: zoom-in; }
 .photos img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
-.photos button:hover img { transform: scale(1.04); }
+.photos picture { display: block; height: 100%; }
+.photos button:hover img { transform: scale(1.025); }
 .viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 1rem; background: #fff; color: var(--ink); }
 .viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: .75rem; }
-.viewer > img { width: auto; height: 100%; max-width: 100%; object-fit: contain; background: center / contain no-repeat; }
+.viewer picture { display: grid; place-items: center; min-height: 0; width: 100%; height: 100%; }
+.viewer picture img { width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 6.5rem); background: center / cover no-repeat; }
 .viewer-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .25rem 1.5rem; font-variant-numeric: tabular-nums; }
 .viewer-bar button { display: inline-flex; gap: .4rem; align-items: center; min-height: 2.75rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
 
@@ -327,8 +331,11 @@ html:has(.site) { scrollbar-color: var(--vermilion, #c62a17) #fff; background: #
   .show-do { justify-content: flex-start; }
   .perf-list figure:nth-child(n) { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .perf-list figure:nth-child(n) img, .perf-list figure:nth-child(n) figcaption { grid-column: 1; grid-row: auto; }
-  .photos { display: block; columns: 2; column-gap: .5rem; padding-inline: .75rem; }
-  .photos button { display: block; width: 100%; margin-bottom: .5rem; break-inside: avoid; }
+  .photos { padding-inline: .75rem; }
+  .shoot { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: .5rem; }
+  .photo-row { display: contents; }
+  .photos button { aspect-ratio: 2/3; }
+  .photos .is-full { grid-column: 1 / -1; aspect-ratio: var(--r); }
   .about-open { min-height: 0; }
   .about-words { padding-bottom: 2.5rem; }
   .about-open img { aspect-ratio: 4/5; }
