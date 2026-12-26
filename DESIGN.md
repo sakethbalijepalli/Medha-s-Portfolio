@@ -7,7 +7,7 @@ Dark stage, large photographs, whole sections in the colors of Medha's costumes.
 - brass #e6b45a: small accents on dark grounds only, never on white.
 
 ## Type
-Anek Telugu, self-hosted, one family for English and Telugu. Headings are weight 640 at 84% width. Body is 1.125rem.
+Anek Telugu, self-hosted, one family throughout. Headings are weight 640 at 84% width. Body is 1.125rem.
 
 ## Rules
 - No small labels above headings, no gradient text, no card grids.

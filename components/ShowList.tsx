@@ -19,11 +19,10 @@ const ShowList: React.FC = () => {
   const next = nextShow(now);
   return (
     <ol className="shows">
-      {SHOWS.map(s => {
-        const over = isOver(s, now);
-        const state = isOn(s, now) ? 'On now' : s === next ? 'Next show' : over ? 'Past' : '';
+      {SHOWS.filter(s => !isOver(s, now)).map(s => {
+        const state = isOn(s, now) ? 'On now' : s === next ? 'Next show' : '';
         return (
-          <li key={s.start} className={over ? 'show is-over' : s === next ? 'show is-next' : 'show'}>
+          <li key={s.start} className={s === next ? 'show is-next' : 'show'}>
             <time dateTime={s.start}><strong>{showDay(s)}</strong>{showWeekday(s)}, {showTime(s)}</time>
             <div className="show-place">
               <h3>{s.venue}, {s.city}</h3>
@@ -31,9 +30,9 @@ const ShowList: React.FC = () => {
             </div>
             <div className="show-do">
               {state && <span className="show-state">{state}</span>}
-              {!over && s.tickets && <Ext className="btn btn-light" href={s.tickets} label="Get tickets" venue={s.venue} />}
-              {!over && <Ext href={mapUrl(s)} label="Directions" venue={s.venue} />}
-              {!over && <Ext href={calendarUrl(s)} label="Add to calendar" venue={s.venue} />}
+              {s.tickets && <Ext className="btn btn-light" href={s.tickets} label="Get tickets" venue={s.venue} />}
+              <Ext href={mapUrl(s)} label="Directions" venue={s.venue} />
+              <Ext href={calendarUrl(s)} label="Add to calendar" venue={s.venue} />
             </div>
           </li>
         );

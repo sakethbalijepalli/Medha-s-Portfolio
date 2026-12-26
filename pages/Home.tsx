@@ -5,7 +5,7 @@ import { useNow } from '../components/ShowList';
 import { PERFORMANCES } from '../data/performances';
 import { REVIEWS } from '../data/press';
 import { VIDEOS } from '../data/videos';
-import { SHOWS, TOUR, isOn, nextShow, showDay, showTime } from '../data/tour';
+import { SHOWS, TOUR, isOn, isOver, nextShow, showDay, showTime } from '../data/tour';
 import { mediumSrc } from '../data/gallery';
 
 const STRIP = [
@@ -42,7 +42,6 @@ const PerformanceStage: React.FC = () => {
 const Home: React.FC = () => {
   const now = useNow();
   const next = nextShow(now);
-  const cities = [...new Set(SHOWS.map(s => s.city))];
   return (
     <>
       <section className="hero">
@@ -60,15 +59,19 @@ const Home: React.FC = () => {
       {next && (
         <section className="tour" aria-labelledby="tour-h">
           <div className="tour-words">
-            <h2 id="tour-h">{TOUR.name}</h2>
-            <p className="lede">
-              A one-hour duet with Bharatanatyam dancer {TOUR.partner}. {SHOWS.length} shows across {cities.slice(0, -1).join(', ')} and {cities.at(-1)}.
-            </p>
-            <p className="tour-next">
-              <strong>{isOn(next, now) ? 'On now' : `Next show: ${showDay(next)}, ${showTime(next)} India time`}</strong>
-              {next.venue}, {next.city}. {next.entry}.
-            </p>
-            <Link className="btn btn-light" href="/shows">See all dates</Link>
+            <h2 id="tour-h">Upcoming shows</h2>
+            <h3>{TOUR.name}</h3>
+            <p className="lede">A one-hour duet with Bharatanatyam dancer {TOUR.partner}.</p>
+            <ol className="tour-dates">
+              {SHOWS.filter(s => !isOver(s, now)).map(s => (
+                <li key={s.start} className={s === next ? 'is-next' : undefined}>
+                  <time dateTime={s.start}>{showDay(s)}</time>
+                  <span><strong>{s.city}</strong>{s.venue}, {isOn(s, now) ? 'on now' : showTime(s)}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="tour-note">All times are India time.</p>
+            <Link className="btn btn-light" href="/shows">Tickets and directions</Link>
           </div>
           <div className="tour-pair">
             <figure><img src="/images/tour/medha-hero.jpg" width={750} height={914} loading="lazy" alt="Medha on stage in a maroon and gold sari, eyes wide" /><figcaption>Medha Srigiri, Kuchipudi</figcaption></figure>
@@ -79,7 +82,6 @@ const Home: React.FC = () => {
 
       <section className="form-of" aria-labelledby="form-h">
         <div className="form-words">
-          <p className="telugu" lang="te" aria-hidden="true">కూచిపూడి</p>
           <h2 id="form-h">Kuchipudi is theatre you can hear</h2>
           <p>It is a classical dance-drama from Andhra Pradesh, named after the village where it began. Expect quick, buoyant footwork and stories told with the whole face.</p>
           <p>In the Tarangam, the dancer performs on the rim of a brass plate.</p>
