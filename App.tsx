@@ -21,7 +21,7 @@ const NotFound: React.FC = () => (
 
 const ROUTES: Record<string, { title: string; description: string; Page: React.FC }> = {
   '/': { title: 'Medha Srigiri, Kuchipudi dancer', description: 'Medha Srigiri is a Kuchipudi dancer of the Vempati style, performing in the U.S. and India. Watch her dance, find a show or book a performance.', Page: Home },
-  '/shows': { title: 'Shows | Medha Srigiri', description: 'Dates, venues and tickets for Medha Srigiri’s upcoming performances.', Page: Upcoming },
+  '/shows': { title: 'Upcoming shows | Medha Srigiri', description: 'Dates, venues and tickets for Medha Srigiri’s upcoming performances.', Page: Upcoming },
   '/performances': { title: 'Performances | Medha Srigiri', description: 'Video and photographs from Medha Srigiri’s Kuchipudi performances in the U.S. and India.', Page: Highlights },
   '/gallery': { title: 'Gallery | Medha Srigiri', description: 'Photographs of Kuchipudi dancer Medha Srigiri on stage and outdoors.', Page: Gallery },
   '/press': { title: 'Press | Medha Srigiri', description: 'Reviews and interviews featuring Kuchipudi dancer Medha Srigiri.', Page: Press },

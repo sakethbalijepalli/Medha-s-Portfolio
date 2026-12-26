@@ -2,7 +2,7 @@ import React from 'react';
 import { YouTubeIcon, InstagramIcon, LinkedInIcon } from './components/icons/Icons';
 
 export const NAV_ITEMS = [
-  { href: '/shows', label: 'Shows' },
+  { href: '/shows', label: 'Upcoming shows' },
   { href: '/performances', label: 'Performances' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/press', label: 'Press' },

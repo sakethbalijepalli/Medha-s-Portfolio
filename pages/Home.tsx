@@ -40,7 +40,8 @@ const Home: React.FC = () => {
       {next && (
         <section className="tour" aria-labelledby="tour-h">
           <div className="tour-words">
-            <h2 id="tour-h">{TOUR.name}</h2>
+            <h2 id="tour-h">Upcoming shows</h2>
+            <h3>{TOUR.name}</h3>
             <p className="lede">A one-hour duet with Bharatanatyam dancer {TOUR.partner}.</p>
             <div className="tour-pair">
               <figure><img src="/images/tour/medha-hero.jpg" width={750} height={914} loading="lazy" alt="Medha on stage in a maroon and gold sari, eyes wide" /><figcaption>Medha Srigiri, Kuchipudi</figcaption></figure>
@@ -71,7 +72,7 @@ const Home: React.FC = () => {
           <img src="/images/gallery/_GMD5036.jpg" width={2400} height={1600} loading="lazy" alt="Medha’s feet on the rim of a brass plate, ankle bells tied" />
         </div>
         <div className="plate-words">
-          <h2 id="form-h"><span lang="te" className="telugu">కూచిపూడి</span> Kuchipudi is theatre you can hear</h2>
+          <h2 id="form-h">Kuchipudi is theatre you can hear</h2>
           <p>It is a classical dance-drama from Andhra Pradesh, named after the village where it began. Expect quick, buoyant footwork and stories told with the whole face.</p>
           <p>In the Tarangam, the dancer performs on the rim of a brass plate.</p>
         </div>

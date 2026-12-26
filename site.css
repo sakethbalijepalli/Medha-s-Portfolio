@@ -85,6 +85,7 @@ html:has(.site) { scrollbar-color: var(--vermilion, #c62a17) #fff; background: #
 /* Tour: the dates are on the home page */
 .tour { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(2.5rem, 6vw, 6rem); padding: var(--gap) var(--gut); align-items: start; }
 .tour h2 { font-size: clamp(3.5rem, 9vw, 6rem); color: var(--vermilion); }
+.tour h3 { margin-top: 1.5rem; font-size: clamp(2.2rem, 4vw, 3.2rem); }
 .tour .lede { margin: 1rem 0 2.25rem; }
 .tour-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
 .tour-pair img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 20%; }
@@ -103,7 +104,6 @@ html:has(.site) { scrollbar-color: var(--vermilion, #c62a17) #fff; background: #
 .plate-art img { position: absolute; inset: 21%; width: 58%; height: 58%; max-width: none; object-fit: cover; object-position: 48% 72%; border-radius: 50%; }
 .plate-art .muggu { width: 100%; stroke: var(--turmeric); stroke-width: .13; }
 .plate-art circle { fill: #fff; }
-.plate .telugu { display: block; color: var(--turmeric); font-size: 1.35em; line-height: 1.25; }
 .plate h2 { font-size: clamp(2.5rem, 4.6vw, 4.1rem); }
 .plate-words p { margin-top: 1.25rem; font-size: 1.2rem; }
 
@@ -159,7 +159,10 @@ html:has(.site) { scrollbar-color: var(--vermilion, #c62a17) #fff; background: #
 .page-head .lede { margin-top: 1rem; }
 .page-head .btn { margin-top: 1.75rem; }
 
-.shows { padding: clamp(1.5rem, 4vw, 3rem) var(--gut) var(--gap); }
+.tour-list { padding: clamp(2.5rem, 6vw, 5rem) var(--gut) var(--gap); }
+.tour-list h2 { color: var(--vermilion); }
+.tour-list .lede { margin-top: 1rem; }
+.shows { margin-top: 1.5rem; }
 .show { display: grid; grid-template-columns: 13rem minmax(0, 1fr) auto; gap: .5rem 2rem; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
 .show time { font-size: 1rem; color: var(--soft); }
 .show time strong { display: block; font: 400 3.6rem/.95 'Ramaraja', serif; color: var(--vermilion); white-space: nowrap; }
@@ -168,8 +171,6 @@ html:has(.site) { scrollbar-color: var(--vermilion, #c62a17) #fff; background: #
 .show-do { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; align-items: center; justify-content: flex-end; }
 .show-do a:not(.btn) { padding: .6rem 0; text-decoration: underline; }
 .show-state { font-weight: 600; background: var(--turmeric); padding: .25rem .8rem; border-radius: 99px; }
-.is-over, .is-over time, .is-over time strong { color: var(--soft); }
-.is-over .show-state { background: none; padding: 0; }
 .programme { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); background: var(--vermilion); color: #fff; }
 .programme img { grid-column: 2; grid-row: 1; width: 100%; height: 100%; max-height: 60rem; object-fit: cover; object-position: 50% 20%; }
 .programme > div { grid-column: 1; grid-row: 1; padding: var(--gap) var(--gut); }

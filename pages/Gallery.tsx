@@ -15,7 +15,7 @@ const Gallery: React.FC = () => {
 
   return (
     <div className="gallery-page">
-      <section className="page-head"><h1>Gallery</h1><p className="lede">Outdoor photographs by Yamini Dalal.</p></section>
+      <section className="page-head"><h1>Gallery</h1></section>
       <section className="photos" aria-label="Photographs">
         {PHOTOS.map((p, i) => (
           <button key={p.id} onClick={() => setIdx(i)} style={{ '--r': p.w / p.h } as React.CSSProperties}>
