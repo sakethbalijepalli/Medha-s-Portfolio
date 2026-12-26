@@ -106,7 +106,7 @@ const Home: React.FC = () => {
         <img src="/images/gallery/Picsart_24-04-21_11-28-33-465.jpg" width={1600} height={2400} loading="lazy" alt="Black and white portrait of Medha with both arms raised, hands in mudras" />
         <div>
           <h2 id="her-h">Two careers, one discipline</h2>
-          <p>Medha has trained in the Vempati style for over 17 years. She works full-time in healthcare strategy and holds a Master’s in Kuchipudi from Aria University.</p>
+          <p>Medha has trained in the Vempati style for 20 years. She works full-time in healthcare strategy and holds a Master’s in Kuchipudi from Aria University.</p>
           <Link className="btn btn-red" href="/about">Read her story</Link>
         </div>
       </section>
