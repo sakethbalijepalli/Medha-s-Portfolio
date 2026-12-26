@@ -171,10 +171,12 @@ html:has(.site) { scrollbar-color: var(--vermilion, #c62a17) #fff; background: #
 .show-do { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; align-items: center; justify-content: flex-end; }
 .show-do a:not(.btn) { padding: .6rem 0; text-decoration: underline; }
 .show-state { font-weight: 600; background: var(--turmeric); padding: .25rem .8rem; border-radius: 99px; }
-.programme { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); background: var(--vermilion); color: #fff; }
-.programme img { grid-column: 2; grid-row: 1; width: 100%; height: 100%; max-height: 60rem; object-fit: cover; object-position: 50% 20%; }
-.programme > div { grid-column: 1; grid-row: 1; padding: var(--gap) var(--gut); }
-.programme ul { margin: 2rem 0; display: grid; gap: 1.1rem; }
+.dancers { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(1.5rem, 4vw, 4rem); padding: 0 var(--gut) var(--gap); }
+.dancers h2 { grid-column: 1 / -1; }
+.dancers img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 20%; }
+.dancers h3 { margin: 1.5rem 0 .75rem; font-size: clamp(2rem, 3.4vw, 2.9rem); color: var(--vermilion); }
+.programme { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; padding: var(--gap) var(--gut); background: var(--vermilion); color: #fff; }
+.programme ul { display: grid; gap: 1.1rem; }
 .programme li strong { display: block; font: 400 1.9rem/1.1 'Ramaraja', serif; }
 .programme :focus-visible { outline-color: var(--turmeric); }
 .links { margin-top: 1.25rem; display: grid; justify-items: start; }
@@ -273,7 +275,7 @@ html:has(.site) { scrollbar-color: var(--vermilion, #c62a17) #fff; background: #
 .subscribe .form-err { color: var(--turmeric); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .foot-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; margin-top: 4rem; }
-.foot-links nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; max-width: 34rem; }
+.foot-links nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; max-width: 42rem; }
 .foot-links a { display: inline-block; padding: .6rem 0; }
 .foot-links a:hover { text-decoration: underline; }
 .social { display: flex; gap: .5rem; }
@@ -294,10 +296,9 @@ html:has(.site) { scrollbar-color: var(--vermilion, #c62a17) #fff; background: #
   .hero h1 br { display: none; }
   .hero h1 { white-space: nowrap; font-size: 16.6vw; }
   .hero-words p { max-width: none; margin: 1rem 0; }
-  .tour, .plate, .her, .programme, .about-open, .about-story, .about-work, .contact-page, .foot-news, .edu { grid-template-columns: minmax(0, 1fr); }
+  .tour, .plate, .her, .programme, .dancers, .about-open, .about-story, .about-work, .contact-page, .foot-news, .edu { grid-template-columns: minmax(0, 1fr); }
   .plate-art { margin: 0 -12vw; }
-  .programme > div, .programme img { grid-column: 1; grid-row: auto; }
-  .programme img, .her img { aspect-ratio: 4/5; }
+  .her img { aspect-ratio: 4/5; }
   .her img { grid-row: 1; }
   .her > div { padding: 2.5rem var(--gut) 4rem; }
   .watch { padding-inline: 0; }
